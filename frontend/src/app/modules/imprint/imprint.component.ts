@@ -27,7 +27,7 @@ export class ImprintComponent implements OnInit {
     protected isPreloading = true;
     protected devData = {
         project: 'taxi-varga',
-        version: 'v3.2.12',
+        version: 'v3.2.14',
         github: 'https://github.com/yqni13/taxi-varga/tree/production',
         portfolio: 'https://yqni13.com',
         contact: BaseRoute.SUPPORT
