@@ -1,61 +1,56 @@
-import { Injectable, inject } from "@angular/core";
-import { ThemeOptions } from "../enums/theme-options.enum";
-import { ObservationService } from "./observation.service";
+import { Injectable, computed, signal } from "@angular/core";
+import { ThemeOption } from "../enums/theme-options.enum";
 
 @Injectable({
     providedIn: 'root',
 })
 export class ThemeHandlerService {
 
-    private readonly observation = inject(ObservationService);
-
     private isLocalStorageAvailable = typeof localStorage !== 'undefined';
+    private alias = 'taxi-varga.at-theme';
+
+    private readonly theme = signal<ThemeOption>(ThemeOption.DARK);
+    readonly activeTheme = computed(() => this.theme());
+    readonly isDarkMode = computed(() => this.theme() === ThemeOption.DARK);
+    readonly themeClass = computed(() => this.theme() === ThemeOption.DARK ? 'bg-pattern-dark' : 'bg-pattern-light');
     
     initTheme() {
-        const theme: ThemeOptions = this.checkThemeSettings();
-        this.setThemeSettings(theme ? theme : ThemeOptions.darkMode);
+        const theme: ThemeOption = this.checkThemeSettings();
+        this.setThemeSettings(theme ? theme : ThemeOption.DARK);
     }
 
-    checkThemeSettings(): ThemeOptions {
+    switchTheme() {
+        const next = this.activeTheme() === ThemeOption.DARK
+            ? ThemeOption.LIGHT
+            : ThemeOption.DARK;
+
+        this.setThemeSettings(next);
+    }
+
+    checkThemeSettings(): ThemeOption {
         if(this.isLocalStorageAvailable) {
-            const theme = localStorage.getItem('taxi-varga.at-theme');
+            const theme = localStorage.getItem(this.alias);
             if(!theme) {
-                return ThemeOptions.darkMode;
+                return ThemeOption.DARK;
             }
 
-            return String(theme) === 'lightMode' ? ThemeOptions.lightMode : ThemeOptions.darkMode;
+            return String(theme) === 'lightMode' ? ThemeOption.LIGHT : ThemeOption.DARK;
         }
 
-        return ThemeOptions.darkMode;
+        return ThemeOption.DARK;
     }
 
-    setThemeSettings(theme: ThemeOptions) {
+    setThemeSettings(theme: ThemeOption) {
         if(this.isLocalStorageAvailable) {
             if(theme) {
-                localStorage.setItem("taxi-varga.at-theme", theme);
+                localStorage.setItem(this.alias, theme);
                 document.body.setAttribute("data-theme", theme);
-                this.observation.setThemeOption(theme);
+                this.theme.set(theme);
                 return;
             }
         }
         
-        this.observation.setThemeOption(ThemeOptions.darkMode);
+        this.theme.set(ThemeOption.DARK);
         document.body.setAttribute("data-theme", 'darkMode');
-    }
-
-    switchTheme(theme: ThemeOptions): ThemeOptions {
-        if(this.isLocalStorageAvailable) {
-            if (theme === ThemeOptions.darkMode) {
-                theme = ThemeOptions.lightMode;
-            } else {
-                theme = ThemeOptions.darkMode
-            }
-
-            this.setThemeSettings(theme);
-            return theme;
-        }
-
-        this.setThemeSettings(ThemeOptions.darkMode);
-        return ThemeOptions.darkMode;
     }
 }

@@ -1,11 +1,11 @@
 <section class="tava-home">
 	@if (!isPreloading) {
-		<div class="tava-home-content" ngClass="{{selectedBg}}">
+		<div class="tava-home-content" [ngClass]="theme.themeClass()">
 
 			<!-- MAIN PART -->
 			<div class="tava-home-block home-main">
-				@if (activeBg['main']) {
-					<img [src]="activeBg['main']" alt="404-picture-not-found">
+				@if (activeBg()['main']) {
+					<img [src]="activeBg()['main']" alt="404-picture-not-found">
 				}
 				<div id="tava-home-main-header">
 					<h1 class="header-hero">{{'home.main.title' | translate}}</h1>
@@ -43,7 +43,7 @@
 
 			<!-- SUB PART -->
 			<div class="tava-home-block home-sub">
-				<img src="{{activeBg['sub']}}" alt="404-picture-not-found">
+				<img src="{{activeBg()['sub']}}" alt="404-picture-not-found">
 				<div id="tava-home-sub-wrapper">
 					<div id="tava-home-sub-header">
 						<h2>{{'home.sub-title' | translate}}</h2>

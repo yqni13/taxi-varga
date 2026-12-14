@@ -1,11 +1,10 @@
-import { Component, OnDestroy, OnInit, ChangeDetectionStrategy, inject } from "@angular/core";
+/* eslint-disable @angular-eslint/prefer-on-push-component-change-detection */
+import { Component, OnInit, ChangeDetectionStrategy, inject } from "@angular/core";
 import { TranslateModule } from "@ngx-translate/core";
-import { ObservationService } from "../../shared/services/observation.service";
-import { Subscription, tap } from "rxjs";
-import { ThemeOptions } from "../../shared/enums/theme-options.enum";
 import { CommonModule } from "@angular/common";
 import { CarouselComponent } from "../../common/components/carousel/carousel.component";
 import { AssetsPreloadService } from "../../shared/services/assets-preload.service";
+import { ThemeHandlerService } from "../../shared/services/theme-handler.service";
 
 @Component({
     selector: 'tava-about',
@@ -18,16 +17,13 @@ import { AssetsPreloadService } from "../../shared/services/assets-preload.servi
     styleUrl: './about.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
 })
-export class AboutComponent implements OnInit, OnDestroy {
+export class AboutComponent implements OnInit {
 
-    private readonly observation = inject(ObservationService);
+    protected readonly theme = inject(ThemeHandlerService);
     private readonly assetsPreloadService = inject(AssetsPreloadService);
 
-    protected selectedBg = '';
     protected images: string[] = [];
     protected isPreloading = true;
-
-    private subscriptionObservation$: Subscription = new Subscription();
 
     ngOnInit() {
         this.images = [
@@ -44,24 +40,5 @@ export class AboutComponent implements OnInit, OnDestroy {
         this.assetsPreloadService.preloadAssets({images: this.images}).finally(() => {
             this.isPreloading = false;
         });
-        
-        this.subscriptionObservation$ = this.observation.themeOption$.pipe(
-            tap((theme: ThemeOptions) => {
-                switch(theme) {
-                    case(ThemeOptions.lightMode): {
-                        this.selectedBg = 'bg-pattern-light';
-                        break;
-                    }
-                    case(ThemeOptions.darkMode):
-                    default: {
-                        this.selectedBg = 'bg-pattern-dark';
-                    }
-                }
-            })
-        ).subscribe();
-    }
-
-    ngOnDestroy() {
-        this.subscriptionObservation$.unsubscribe();
     }
 }

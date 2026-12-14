@@ -25,12 +25,12 @@
 				<li>
 					<span
 						[attr.aria-disabled]="true"
-						[ngClass]="selectedTheme"
-						(click)="setTheme()"
-						(keydown.enter)="setTheme()"
+						[ngClass]="theme.activeTheme()"
+						(click)="theme.switchTheme()"
+						(keydown.enter)="theme.switchTheme()"
 						#themeMode
-					>{{'shared.enum.theme.' + selectedTheme | translate}}
-						<i class="{{selectedTheme === themes.darkMode ? 'icon-darkMode' : 'icon-lightMode'}}" #themeIcon></i>
+					>{{'shared.enum.theme.' + theme.activeTheme()| translate}}
+						<i class="{{theme.isDarkMode() ? 'icon-darkMode' : 'icon-lightMode'}}" #themeIcon></i>
 					</span>
 				</li>
 				<li class="tava-footer-language tava-language-element">
