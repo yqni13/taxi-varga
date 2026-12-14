@@ -97,7 +97,7 @@ export abstract class BaseServiceComponent implements OnInit, AfterViewInit, OnD
 
         await this.auth.initSession(this.service);
         this.auth.sendInitRequest().subscribe((response: any) => {
-            // avoid refreshing token after reload of webpage
+            // Avoid refreshing token after reload of webpage.
             const previousUrl = this.navigation.getPreviousUrl();
             if(previousUrl !== 'UNAVAILABLE') {
                 this.tokenService.setToken(response.body?.body.token);
