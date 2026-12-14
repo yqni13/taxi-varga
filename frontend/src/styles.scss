@@ -24,7 +24,10 @@ body {
     height: 100%;
     margin: var(--size-nav-height) 0 0 0;
     padding: 0;
-    background-color: var(--theme-palette-background);
+}
+
+:root {
+    background: #000;
 }
 
 section {
@@ -33,7 +36,6 @@ section {
     width: 100vw;
     display: flex;
     flex-direction: column;
-    background-color: var(--theme-palette-background);
 }
 
 header {

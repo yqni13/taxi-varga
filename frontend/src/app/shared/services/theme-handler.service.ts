@@ -6,7 +6,8 @@ import { ThemeOption } from "../enums/theme-options.enum";
 })
 export class ThemeHandlerService {
 
-    private isLocalStorageAvailable = typeof localStorage !== 'undefined';
+    private readonly isLocalStorageAvailable = typeof localStorage !== 'undefined';
+    private readonly isBrowser = typeof window !== 'undefined' && typeof document !== 'undefined';
     private alias = 'taxi-varga.at-theme';
 
     private readonly theme = signal<ThemeOption>(ThemeOption.DARK);
@@ -27,6 +28,14 @@ export class ThemeHandlerService {
         this.setThemeSettings(next);
     }
 
+    private applyTheme(theme: ThemeOption) {
+        if (!this.isBrowser) {
+            return;
+        }
+
+        document.body.setAttribute("data-theme", theme);
+    }
+
     checkThemeSettings(): ThemeOption {
         if(this.isLocalStorageAvailable) {
             const theme = localStorage.getItem(this.alias);
@@ -41,16 +50,12 @@ export class ThemeHandlerService {
     }
 
     setThemeSettings(theme: ThemeOption) {
-        if(this.isLocalStorageAvailable) {
-            if(theme) {
-                localStorage.setItem(this.alias, theme);
-                document.body.setAttribute("data-theme", theme);
-                this.theme.set(theme);
-                return;
-            }
+        const resolved = theme ?? ThemeOption.DARK;
+        this.theme.set(resolved);
+        this.applyTheme(resolved);
+
+        if (this.isBrowser && this.isLocalStorageAvailable) {
+            localStorage.setItem(this.alias, resolved);
         }
-        
-        this.theme.set(ThemeOption.DARK);
-        document.body.setAttribute("data-theme", 'darkMode');
     }
 }

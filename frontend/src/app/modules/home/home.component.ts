@@ -1,6 +1,5 @@
-/* eslint-disable @angular-eslint/prefer-on-push-component-change-detection */
 import { DrivingServiceBase } from './../../shared/interfaces/driving-overview.interface';
-import { Component, inject, OnInit, ChangeDetectionStrategy, computed } from "@angular/core";
+import { Component, inject, OnInit, computed, signal, AfterViewChecked } from "@angular/core";
 import { TranslateModule } from "@ngx-translate/core";
 import { CommonModule } from "@angular/common";
 import { Router } from "@angular/router";
@@ -18,39 +17,40 @@ import { ThemeHandlerService } from '../../shared/services/theme-handler.service
         TranslateModule
     ],
     templateUrl: './home.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './home.component.scss',
 })
-export class HomeComponent implements OnInit {
+export class HomeComponent implements OnInit, AfterViewChecked {
 
     private readonly router = inject(Router);
     private readonly navigation = inject(NavigationService);
     private readonly assetPreload = inject(AssetsPreloadService);
     protected readonly theme = inject(ThemeHandlerService);
 
-    protected readonly activeBg = computed<Record<string, string>>(() => this.computeActiveBg());
-
     protected authors: Record<string, string> = {};
     protected subCollection: string[] = Object.values(homeLang['home']['sub']);
     protected serviceCollection: DrivingServiceBase[] = [];
     protected serviceCollLength = Object.values(homeLang['home']['services']['content']).length;
-    protected serviceImgCollection: string[] = [];
-    protected homeImgCollection: string[] = [];
-    protected isPreloading = true;
 
     private _isNavigatingToAuthor = false;
 
+    protected readonly isPreloading = signal(true);
+    protected readonly homeImgCollection = signal<string[]>(this.mapHomeImgData());
+    protected readonly serviceImgCollection = signal<string[]>(this.mapServiceImgData());
+    protected readonly activeBg = computed<Record<string, string>>(() => this.computeActiveBg());
+
     ngOnInit() {
         this.mapAuthorData();
-        this.mapHomeImgData();
-        this.mapServiceImgData();
         this.mapServiceData();
+    }
+
+    ngAfterViewChecked() {
         const images = [
-            ...this.serviceImgCollection, 
-            ...this.homeImgCollection
+            this.homeImgCollection()[2],
+            this.homeImgCollection()[3],
+            ...this.serviceImgCollection()
         ];
         this.assetPreload.preloadAssets({images: images}).finally(() => {
-            this.isPreloading = false;
+            this.isPreloading.set(false);
         });
     }
 
@@ -65,14 +65,14 @@ export class HomeComponent implements OnInit {
     private computeActiveBg(): Record<string, string> {
         if (this.theme.isDarkMode()) {
             return {
-                main: this.homeImgCollection[0],
-                sub: this.homeImgCollection[2]
+                main: this.homeImgCollection()[0],
+                sub: this.homeImgCollection()[2]
             };
         }
 
         return {
-            main: this.homeImgCollection[1],
-            sub: this.homeImgCollection[3]
+            main: this.homeImgCollection()[1],
+            sub: this.homeImgCollection()[3]
         };
     }
 
@@ -86,8 +86,8 @@ export class HomeComponent implements OnInit {
         };
     }
 
-    private mapServiceImgData() {
-        this.serviceImgCollection = [
+    private mapServiceImgData(): string[] {
+        return [
             '/assets/service/service-airport.webp',
             '/assets/service/service-destination.webp',
             '/assets/service/service-golf.webp',
@@ -96,12 +96,12 @@ export class HomeComponent implements OnInit {
         ];
     }
 
-    private mapHomeImgData() {
-        this.homeImgCollection = [
-            'assets/home/home-main-dark.webp',
-            'assets/home/home-main-light.webp',
-            'assets/home/home-sub-dark.webp',
-            'assets/home/home-sub-light.webp',
+    private mapHomeImgData(): string[] {
+        return [
+            '/assets/home/home-main-dark.webp',
+            '/assets/home/home-main-light.webp',
+            '/assets/home/home-sub-dark.webp',
+            '/assets/home/home-sub-light.webp',
         ];
     }
 
@@ -114,7 +114,7 @@ export class HomeComponent implements OnInit {
                 title: `home.services.content.entry${i}.title`,
                 subtitle: `home.services.content.entry${i}.subtitle`,
                 text: `home.services.content.entry${i}.text`,
-                imgPath: this.serviceImgCollection[i],
+                imgPath: this.serviceImgCollection()[i],
                 service: services[i],
                 authorPath: authors[i]
             }

@@ -40,15 +40,15 @@
 							[attr.aria-disabled]="true"
 							(click)="openLanguageWindow()"
 							(keydown.enter)="openLanguageWindow()"
-						>{{'shared.enum.language.' + selectedLanguage | translate}}</span>
+						>{{'shared.enum.language.' + language.activeLanguage()| translate}}</span>
 						<i class="icon-language icon-base tava-language-element"></i>
 					</div>
-					@if (showLanguageWindow) {
+					@if (showLangOpt()) {
 						<div class="tava-footer-language-list tava-language-element">
 							<span
 								class="tava-language-option-select tava-language-element"
 							>{{'common.footer.content.language' | translate}}</span>
-							@for (option of languages | keyvalue; track option.key) {
+							@for (option of LangOptEnum | keyvalue; track option.key) {
 								<span
 								class="tava-language-options"
 								[attr.aria-disabled]="true"
