@@ -149,7 +149,7 @@ section {
     align-items: end;
     backdrop-filter: blur(3px);
     border-radius: 15px;
-    border: 1px solid rgba(255, 255, 255, 0.07);
+    border: 1px solid var(--theme-low-opacity-green);
     div {
         max-width: none;
     }
@@ -157,7 +157,6 @@ section {
 
 .home-service {
     width: 100%;
-    background-color: var(--theme-palette-background);
     margin-left: 0;
     margin-right: 0;
     h2 {
@@ -194,11 +193,17 @@ section {
             border-radius: calc(sass.$space15 / 2);
         }
     }
-
-    &:hover {
-        cursor: pointer;
-        box-shadow: 1px 1px 10px var(--theme-palette-highlight);
+    @media screen and (width > sass.$device-tablet-landscape) {
+        &:hover {
+            cursor: pointer;
+            box-shadow: 1px 1px 10px var(--theme-palette-highlight);
+        }
+        &:active {
+            box-shadow: 1px 1px 10px var(--theme-palette-highlight);
+            transform: scale(0.975);
+        }
     }
+
 }
 
 .tava-author {

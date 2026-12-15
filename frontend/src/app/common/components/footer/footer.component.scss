@@ -2,24 +2,42 @@
 
 
 footer {
-    height: 300px;
+    height: var(--size-footer-height);
     display: flex;
-    background-color: var(--theme-palette-background);
-    border-top: sass.$nav-border-size solid var(--theme-palette-highlight);
+    position: relative;
+    background-color: var(--theme-common-background);
+    border-top: sass.$border-width solid var(--theme-low-opacity-green);
+
+    .footer-bg {
+        display: flex;
+        position: absolute;
+        z-index: 1;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+
+        background: url("/assets/UI/common_bg_light.webp");
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        filter: opacity(.4) saturate(.8) blur(2px);
+        background-blend-mode: luminosity;
+    }
 }
 
 
 .tava-footer-credits {
     height: 100%;
     display: flex;
+    z-index: 999;
     flex-direction: column;
     place-content: center;
     color: var(--theme-palette-highlight);
 
     h3 {
         margin: sass.$space5 0;
-        font-size: sass.$footer-h3-size;
-        font-weight: bold;
+        font-weight: 600;
         color: var(--theme-palette-contrast);
         text-shadow: 1px 1px 1px sass.$color-text-black;
     }
@@ -47,6 +65,7 @@ footer {
 .tava-footer-links {
     height: 100%;
     display: flex;
+    z-index: 999;
     flex-direction: row;
     justify-content: center;
     align-items: center;

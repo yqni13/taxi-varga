@@ -24,6 +24,15 @@ $color-text-black-opacity: rgb(22, 21, 21, 0.35);
 $color-light-green: #2f7b34;
 $color-logo-green: #327b34;
 
+$low-opacity-light-green: oklch(51.846% 0.12959 144.554 / 0.2);
+$low-opacity-dark-green: oklch(51.958% 0.12817 143.937 / 0.2);
+
+$mid-opacity-light-green: oklch(51.846% 0.12959 144.554 / 0.5);
+$mid-opacity-dark-green: oklch(51.958% 0.12817 143.937 / 0.5);
+
+$high-opacity-light-green: oklch(51.846% 0.12959 144.554 / 0.75);
+$high-opacity-dark-green: oklch(51.958% 0.12817 143.937 / 0.75);
+
 $color-grey-light: #a39f9f;
 $color-grey-dark: #3c3c3b;
 $color-grey-label: #9898989f;
@@ -52,13 +61,15 @@ $color-darkmode-warning: #b17a0b;
 
 /* COLOR PALETTE :DARK: */
 $color-dark-background: $color-fullscale-bg;
+$color-dark-common-bg: $color-fullscale-bg;
 $color-dark-highlight: $color-light-green;
 $color-dark-contrast: $color-icon-moon;
 $color-dark-secondary: #00a8c6;
 $color-dark-tertiary: #60E269;
 
 /* COLOR PALETTE :LIGHT: */
-$color-light-background: $color-grey-lightmode;
+$color-light-background: #c9ecc9;
+$color-light-common-bg: #dcd1b3;
 $color-light-highlight: $color-logo-green;
 $color-light-contrast: $color-icon-sun;
 $color-light-secondary: $color-lightmode-info;
@@ -77,7 +88,7 @@ $form-padding-small: 5px;
 $radio-btn-size: 25px;
 $checkbox-btn-size: 15px;
 
-$nav-border-size: 2px;
+$border-width: 2px;
 $carousel-arrow-size: 30px;
 $lang-icon-buffer: 2px;
 

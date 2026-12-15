@@ -2,7 +2,7 @@
 
 
 .tava-nav-bar {
-    background-color: var(--theme-palette-background);
+    background-color: var(--theme-common-background);
     display: flex;
     flex-wrap: nowrap;
     justify-content: center;
@@ -11,7 +11,24 @@
     top: 0;
     width: 100%;
     height: var(--size-nav-height);
-    border-bottom: sass.$nav-border-size solid var(--theme-palette-highlight);
+    border-bottom: sass.$border-width solid var(--theme-low-opacity-green);
+
+    .nav-bg {
+        display: flex;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 2;
+
+        background: url("/assets/UI/common_bg_light.webp");
+        rotate: 180deg;
+        background-size: cover;
+        background-position: center;
+        filter: opacity(.4) saturate(.8) blur(2px);
+        background-blend-mode: luminosity;
+    }
 
     .tava-nav-logo {
         cursor: pointer;
@@ -23,18 +40,18 @@
     }
 
     .stationary-size {
-        width: 90px;
+        width: 60px;
     }
 
     ul {
         display: flex;
+        z-index: 999;
         flex-direction: row;
         align-items: center;
         padding-inline: 0;
         margin-block: 0;
         list-style: none;
 
-        
         li {
             text-decoration: none;
 
@@ -46,7 +63,7 @@
             }
 
             span {
-                font-size: sass.$nav-text-size;
+                font-size: 1.5rem;
                 cursor: pointer;
                 color: var(--theme-nav-text);
             }

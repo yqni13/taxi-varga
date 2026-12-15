@@ -2,10 +2,11 @@
 
 ### $\textsf{\color{skyblue}2026/12/14}$
 
-$\textsf{[v3.2.12\ =>\ {\textbf{\color{brown}v3.2.14}]}}$ app
+$\textsf{[v3.2.12\ =>\ {\textbf{\color{brown}v3.2.15}]}}$ app
 - $\textsf{\color{orange}Patch:}$ Updated:
   + loading strategies for components & media (lazy loading all except necessities)
   + services to handle theme/device/language and where to init
+  + styling for light mode (background + colors)
 
 <br>
 

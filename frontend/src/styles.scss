@@ -72,7 +72,7 @@ h4 {
 
 .tava-active-route {
     color: var(--theme-palette-contrast)!important;
-    font-weight: bold;
+    font-weight: 300;
     text-shadow: 1px 1px 1px sass.$color-text-black;
 
     &:hover::after,
@@ -110,8 +110,7 @@ h4 {
 }
 
 .tava-divider {
-    border: 1px inset sass.$color-ice-white;
-    opacity: var(--divider-opacity);
+    border: 1px solid var(--theme-low-opacity-green);
     width: 300px;
     margin: calc(sass.$space5 * 3) 0;
 }
@@ -119,7 +118,7 @@ h4 {
 .tava-button-simple {
     border-radius: 10px;
     border: 1px outset grey;
-    background-color: var(--theme-button-bg);
+    background-color: var(--theme-high-opacity-green);
     color: sass.$color-ice-white;
     display: flex;
     align-items: center;
@@ -129,10 +128,16 @@ h4 {
     text-shadow: 1px 1px 1px sass.$color-text-black;
     box-shadow: 1px 1px 2px grey;
 
-    &:hover {
-        cursor: pointer;
-        text-shadow: none;
-        box-shadow: 1px 1px 2px var(--theme-palette-contrast);
+    @media screen and (width > sass.$device-tablet-landscape) {
+        &:hover {
+            cursor: pointer;
+            text-shadow: none;
+            box-shadow: 1px 1px 2px var(--theme-palette-contrast);
+        }
+        &:active {
+            box-shadow: var(--theme-palette-contrast) 0 2px 12px;
+            transform: scale(0.975);
+        }
     }
 }
 

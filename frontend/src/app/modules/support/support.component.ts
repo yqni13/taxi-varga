@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @angular-eslint/prefer-on-push-component-change-detection */
 import { CommonModule } from "@angular/common";
 import { AfterViewInit, Component, ElementRef, EventEmitter, OnDestroy, OnInit, ChangeDetectionStrategy, inject, viewChild } from "@angular/core";
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from "@angular/forms";
@@ -21,6 +23,7 @@ import { CastAbstract2FormControlPipe } from "../../common/pipes/cast-abstract2f
 import { StarRatingComponent } from "../../common/components/star-rating/star-rating.component";
 import { FileUploadService } from "../../shared/services/file-upload.service";
 import { NavigationService } from "../../shared/services/navigation.service";
+import { ThemeHandlerService } from "../../shared/services/theme-handler.service";
 
 
 @Component({
@@ -42,6 +45,7 @@ import { NavigationService } from "../../shared/services/navigation.service";
 })
 export class SupportComponent implements OnInit, AfterViewInit, OnDestroy {
 
+    readonly theme = inject(ThemeHandlerService);
     readonly fileUpload = inject(FileUploadService);
     private readonly fb = inject(FormBuilder);
     private readonly auth = inject(AuthService);
@@ -328,7 +332,7 @@ export class SupportComponent implements OnInit, AfterViewInit, OnDestroy {
         this.supportForm.get('rating')?.setValue(this.defaultRatingValue);
     }
 
-    async reset(loadingProcess: boolean = false) {
+    async reset(loadingProcess = false) {
         if(loadingProcess) {
             this.isLoadingResponse = true;
             this.initEdit({ option: this.supportForm.get('option')?.value });

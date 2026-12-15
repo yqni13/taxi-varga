@@ -8,8 +8,8 @@
 }
 
 [data-nav='desktopMode'] {
-    --size-nav-height: 125px;
-    --size-footer-height: 300px;
+    --size-nav-height: 100px;
+    --size-footer-height: 250px;
 }
 
 /* THEME OPTION DEFINITIONS */
@@ -17,6 +17,7 @@
     --theme-body-bg: #{sass.$color-ice-white};
     --theme-body-text: #{sass.$color-text-black};
     --theme-nav-text: #{sass.$color-grey-dark};
+    --theme-common-background: #{sass.$color-light-common-bg};
     --theme-palette-background: #{sass.$color-light-background};
     --theme-palette-highlight: #{sass.$color-light-highlight};
     --theme-palette-contrast: #{sass.$color-light-contrast};
@@ -27,7 +28,6 @@
     --theme-snackbar-success: #{sass.$color-lightmode-success};
     --theme-snackbar-warning: #{sass.$color-lightmode-warning};
     --theme-hint-grey: #{sass.$color-grey-lightmode};
-    --theme-button-bg: #{sass.$color-light-highlight};
     --theme-button-plus: #{sass.$color-logo-green};
     --theme-button-minus: #{sass.$color-valid-red};
     --theme-form-bg: #{sass.$color-grey-dark};
@@ -35,8 +35,10 @@
     --theme-box-shadow-in: #{sass.$color-in-light};
     --theme-box-shadow-out: #{sass.$color-out-light};
     --theme-shadow-with-opacity: #{sass.$color-text-black-opacity};
+    --theme-low-opacity-green: #{sass.$low-opacity-dark-green};
+    --theme-mid-opacity-green: #{sass.$mid-opacity-dark-green};
+    --theme-high-opacity-green: #{sass.$high-opacity-dark-green};
     --filter-brightness: 1;
-    --divider-opacity: 0.8;
     --warning-opacity: 0.7;
     --warning-shadow: none;
     --privacy-list-bg: #{sass.$color-light-green};
@@ -48,6 +50,7 @@
     --theme-body-bg: #{sass.$color-grey-dark};
     --theme-body-text: #{sass.$color-ice-white};
     --theme-nav-text: #{sass.$color-ice-white};
+    --theme-common-background: #{sass.$color-dark-common-bg};
     --theme-palette-background: #{sass.$color-dark-background};
     --theme-palette-highlight: #{sass.$color-dark-highlight};
     --theme-palette-contrast: #{sass.$color-dark-contrast};
@@ -58,7 +61,6 @@
     --theme-snackbar-success: #{sass.$color-darkmode-success};
     --theme-snackbar-warning: #{sass.$color-darkmode-warning};
     --theme-hint-grey: #{sass.$color-grey-label};
-    --theme-button-bg: #{sass.$color-dark-highlight};
     --theme-button-plus: #{sass.$color-logo-green};
     --theme-button-minus: #{sass.$color-valid-red};
     --theme-form-bg: none;
@@ -66,8 +68,10 @@
     --theme-box-shadow-in: #{sass.$color-in-dark};
     --theme-box-shadow-out: #{sass.$color-out-dark};
     --theme-shadow-with-opacity: #{sass.$color-grey-opacity};
+    --theme-low-opacity-green: #{sass.$low-opacity-light-green};
+    --theme-mid-opacity-green: #{sass.$mid-opacity-light-green};
+    --theme-high-opacity-green: #{sass.$high-opacity-light-green};
     --filter-brightness: 0.4;
-    --divider-opacity: 0.1;
     --warning-opacity: 0.6;
     --warning-shadow: #{sass.$color-text-black};
     --privacy-list-bg: none;

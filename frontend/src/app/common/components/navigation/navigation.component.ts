@@ -8,6 +8,7 @@ import { CommonModule } from "@angular/common";
 import { filter } from "rxjs";
 import { CustomRoute } from "../../../shared/interfaces/custom-route.interface";
 import { DeviceService } from "../../../shared/services/device.service";
+import { ThemeHandlerService } from "../../../shared/services/theme-handler.service";
 
 @Component({
     selector: 'tava-navigation',
@@ -24,7 +25,8 @@ export class NavigationComponent implements OnInit {
 
     private readonly router = inject(Router);
     private readonly navigation = inject(NavigationService);
-    protected readonly device = inject(DeviceService);
+    readonly device = inject(DeviceService);
+    readonly theme = inject(ThemeHandlerService);
 
     protected routes: CustomRoute[] = [];
     protected preloadImages: string[] = [];

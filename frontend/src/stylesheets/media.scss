@@ -295,8 +295,10 @@
         .tava-footer-credits {
             width: 50%;
             text-align: left;
-
-            h3,
+            h3 {
+                font-size: 1.75rem;
+                padding-left: 33%;
+            }
             .tava-copyright-wrapper {
                 padding-left: 33%;
             }
@@ -578,8 +580,10 @@
         .tava-footer-credits {
             width: 50%;
             text-align: left;
-
-            h3,
+            h3 {
+                font-size: 1.75rem;
+                padding-left: 33%;
+            }
             .tava-copyright-wrapper {
                 padding-left: 33%;
             }
@@ -1007,7 +1011,10 @@
             width: 100%;
             text-align: center;
             
-            h3,
+            h3 {
+                font-size: 1.25rem;
+                padding-left: 0;
+            }
             .tava-copyright-wrapper {
                 padding-left: 0;
             }
