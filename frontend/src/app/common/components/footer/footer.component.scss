@@ -21,7 +21,7 @@ footer {
         background-position: center;
         background-size: cover;
         background-repeat: no-repeat;
-        filter: opacity(.4) saturate(.8) blur(2px);
+        filter: opacity(.4) saturate(.8) blur(1px);
         background-blend-mode: luminosity;
     }
 }
@@ -39,7 +39,7 @@ footer {
         margin: sass.$space5 0;
         font-weight: 600;
         color: var(--theme-palette-contrast);
-        text-shadow: 1px 1px 1px sass.$color-text-black;
+        text-shadow: .5px .5px 1px sass.$color-text-black;
     }
 
     .icon-copyright {
