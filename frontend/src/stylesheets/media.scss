@@ -13,12 +13,13 @@
     .header-hero { font-size: 5.75rem; }
     h1 { font-size: 2.5rem; margin: 50px 0; }
     h2 { font-size: 2rem; }
-    h3 { font-size: 1.75rem; }
-    h4 { font-size: 1.375rem; }
+    h3 { font-size: 1.5rem; }
+    h4 { font-size: 1.25rem; }
     .tava-home {
         $block-padding: sass.$space50;
         $block-margin: 0;
         $text-margin: sass.$space100;
+        $padding: 50px;
         $service-text-margin: calc(25px + 5px);
         .tava-home-block {
             div {
@@ -34,8 +35,15 @@
         }
         .home-main {
             min-height: 525px;
-            div {
-                margin: 0 auto 0 calc($text-margin * 2);
+            h1,
+            #tava-home-main-button {
+                margin-left: calc($text-margin + $padding);
+                margin-right: calc($text-margin + $padding);
+            }
+            .tava-home-main-text {
+                max-width: calc(1000px - ($padding * 2));
+                margin: 0 0 50px $text-margin;
+                padding: $padding;
             }
             #tava-home-main-text2 {
                 flex-direction: row;
@@ -295,8 +303,10 @@
         .tava-footer-credits {
             width: 50%;
             text-align: left;
-
-            h3,
+            h3 {
+                font-size: 1.75rem;
+                padding-left: 33%;
+            }
             .tava-copyright-wrapper {
                 padding-left: 33%;
             }
@@ -325,11 +335,12 @@
     .header-hero { font-size: 4.75rem; }
     h1 { font-size: 2.5rem; margin: 50px 0; }
     h2 { font-size: 2rem; }
-    h3 { font-size: 1.75rem; }
-    h4 { font-size: 1.375rem; }
+    h3 { font-size: 1.5rem; }
+    h4 { font-size: 1.25rem; }
     .tava-home {
         $block-margin: sass.$space50;
         $text-margin: 75px;
+        $padding: 35px;
         $service-text-margin: calc(15px + 5px);
         .tava-home-block {
             div {
@@ -345,8 +356,15 @@
         }
         .home-main {
             min-height: 500px;
-            div {
-                margin: 0 auto 0 $text-margin;
+            h1,
+            #tava-home-main-button {
+                margin-left: calc($text-margin + $padding);
+                margin-right: calc($text-margin + $padding);
+            }
+            .tava-home-main-text {
+                max-width: calc(1000px - ($padding * 2));
+                margin: 0 $text-margin 50px $text-margin;
+                padding: $padding;
             }
             #tava-home-main-text2 {
                 flex-direction: row;
@@ -578,8 +596,10 @@
         .tava-footer-credits {
             width: 50%;
             text-align: left;
-
-            h3,
+            h3 {
+                font-size: 1.75rem;
+                padding-left: 33%;
+            }
             .tava-copyright-wrapper {
                 padding-left: 33%;
             }
@@ -638,6 +658,7 @@
     .tava-home {
         $block-margin: sass.$space50;
         $text-margin: sass.$space50;
+        $padding: 25px;
         .tava-home-block {
             margin: 0 $block-margin;
             div {
@@ -646,8 +667,15 @@
         }
         .home-main {
             min-height: 475px;
-            div {
-                margin: 0 auto 0 $text-margin;
+            h1,
+            #tava-home-main-button {
+                margin-left: calc($text-margin + $padding);
+                margin-right: calc($text-margin + $padding);
+            }
+            .tava-home-main-text {
+                max-width: none;
+                margin: 0 $text-margin 50px $text-margin;
+                padding: $padding;
             }
         }
         .home-sub {
@@ -750,12 +778,10 @@
 @media screen and (width <= sass.$device-phone-landscape) {
     .header-hero { font-size: 3.5rem; }
     h1 { font-size: 2rem; }
-    h2 { font-size: 1.5rem; }
-    h3 { font-size: 1.25rem; }
-    h4 { font-size: 1.125rem; }
     .tava-home {
         $block-margin: sass.$space25;
         $text-margin: sass.$space25;
+        $padding: 15px;
         .tava-home-block {
             margin: 0 sass.$space5;
             div {
@@ -771,8 +797,14 @@
         }
         .home-main {
             min-height: 425px;
-            div {
-                margin: 0 auto 0 $text-margin;
+            h1,
+            #tava-home-main-button {
+                margin-left: calc($text-margin + $padding);
+                margin-right: calc($text-margin + $padding);
+            }
+            .tava-home-main-text {
+                margin: 0 $text-margin 50px $text-margin;
+                padding: $padding;
             }
         }
         .home-sub {
@@ -1007,7 +1039,10 @@
             width: 100%;
             text-align: center;
             
-            h3,
+            h3 {
+                font-size: 1.25rem;
+                padding-left: 0;
+            }
             .tava-copyright-wrapper {
                 padding-left: 0;
             }
@@ -1024,6 +1059,9 @@
 @media screen and (width <= sass.$device-phone-portrait) {
     .header-hero { font-size: 3rem; }
     h1 { margin: 35px 0; }
+    h2 { font-size: 1.5rem; }
+    h3 { font-size: 1.375rem; }
+    h4 { font-size: 1.25rem; }
     .tava-home {
         $block-margin: sass.$space25;
         $text-margin: sass.$space25;

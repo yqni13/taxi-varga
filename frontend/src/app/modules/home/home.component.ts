@@ -1,16 +1,14 @@
 import { DrivingServiceBase } from './../../shared/interfaces/driving-overview.interface';
-import { Component, inject, OnDestroy, OnInit, ChangeDetectionStrategy } from "@angular/core";
+import { Component, inject, OnInit, computed, signal, AfterViewChecked } from "@angular/core";
 import { TranslateModule } from "@ngx-translate/core";
 import { CommonModule } from "@angular/common";
-import { Subscription, tap } from "rxjs";
-import { ThemeOptions } from "../../shared/enums/theme-options.enum";
-import { ObservationService } from "../../shared/services/observation.service";
 import { Router } from "@angular/router";
 import { BaseRoute } from "../../api/routes/base.route.enum";
 import { ServiceRoute } from "../../api/routes/service.route.enum";
 import { default as homeLang } from "../../../../public/assets/i18n/home-en.json";
 import { AssetsPreloadService } from "../../shared/services/assets-preload.service";
 import { NavigationService } from "../../shared/services/navigation.service";
+import { ThemeHandlerService } from '../../shared/services/theme-handler.service';
 
 @Component({
     selector: 'tava-home',
@@ -19,64 +17,41 @@ import { NavigationService } from "../../shared/services/navigation.service";
         TranslateModule
     ],
     templateUrl: './home.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './home.component.scss',
 })
-export class HomeComponent implements OnInit, OnDestroy {
+export class HomeComponent implements OnInit, AfterViewChecked {
 
     private readonly router = inject(Router);
     private readonly navigation = inject(NavigationService);
-    private readonly observation = inject(ObservationService);
     private readonly assetPreload = inject(AssetsPreloadService);
+    protected readonly theme = inject(ThemeHandlerService);
 
-    protected selectedBg = '';
     protected authors: Record<string, string> = {};
     protected subCollection: string[] = Object.values(homeLang['home']['sub']);
     protected serviceCollection: DrivingServiceBase[] = [];
     protected serviceCollLength = Object.values(homeLang['home']['services']['content']).length;
-    protected serviceImgCollection: string[] = [];
-    protected homeImgCollection: string[] = [];
-    protected activeBg: Record<string, string> = {};
-    protected isPreloading = true;
 
-    private subscriptionThemeObservation$ = new Subscription();
     private _isNavigatingToAuthor = false;
+
+    protected readonly isPreloading = signal(true);
+    protected readonly homeImgCollection = signal<string[]>(this.mapHomeImgData());
+    protected readonly serviceImgCollection = signal<string[]>(this.mapServiceImgData());
+    protected readonly activeBg = computed<Record<string, string>>(() => this.computeActiveBg());
 
     ngOnInit() {
         this.mapAuthorData();
-        this.mapHomeImgData();
-        this.mapServiceImgData();
         this.mapServiceData();
+    }
+
+    ngAfterViewChecked() {
         const images = [
-            ...this.serviceImgCollection, 
-            ...this.homeImgCollection
+            this.homeImgCollection()[2],
+            this.homeImgCollection()[3],
+            ...this.serviceImgCollection()
         ];
         this.assetPreload.preloadAssets({images: images}).finally(() => {
-            this.isPreloading = false;
+            this.isPreloading.set(false);
         });
-        this.subscriptionThemeObservation$ = this.observation.themeOption$.pipe(
-            tap((theme: ThemeOptions) => {
-                switch(theme) {
-                    case(ThemeOptions.lightMode): {
-                        this.selectedBg = 'bg-pattern-light';
-                        this.activeBg = {
-                            main: this.homeImgCollection[1],
-                            sub: this.homeImgCollection[3]
-                        };
-                        break;
-                    }
-                    case(ThemeOptions.darkMode): 
-                    default: {
-                        this.selectedBg = 'bg-pattern-dark';
-                        this.activeBg = {
-                            main: this.homeImgCollection[0],
-                            sub: this.homeImgCollection[2]
-                        };
-                        break;
-                    }
-                }
-            })
-        ).subscribe();
     }
 
     get isNavigatingToAuthor(): boolean {
@@ -85,6 +60,20 @@ export class HomeComponent implements OnInit, OnDestroy {
 
     set isNavigatingToAuthor(val: boolean) {
         this._isNavigatingToAuthor = val;
+    }
+
+    private computeActiveBg(): Record<string, string> {
+        if (this.theme.isDarkMode()) {
+            return {
+                main: this.homeImgCollection()[0],
+                sub: this.homeImgCollection()[2]
+            };
+        }
+
+        return {
+            main: this.homeImgCollection()[1],
+            sub: this.homeImgCollection()[3]
+        };
     }
 
     private mapAuthorData() {
@@ -97,8 +86,8 @@ export class HomeComponent implements OnInit, OnDestroy {
         };
     }
 
-    private mapServiceImgData() {
-        this.serviceImgCollection = [
+    private mapServiceImgData(): string[] {
+        return [
             '/assets/service/service-airport.webp',
             '/assets/service/service-destination.webp',
             '/assets/service/service-golf.webp',
@@ -107,12 +96,12 @@ export class HomeComponent implements OnInit, OnDestroy {
         ];
     }
 
-    private mapHomeImgData() {
-        this.homeImgCollection = [
-            'assets/home/home-main-dark.webp',
-            'assets/home/home-main-light.webp',
-            'assets/home/home-sub-dark.webp',
-            'assets/home/home-sub-light.webp',
+    private mapHomeImgData(): string[] {
+        return [
+            '/assets/home/home-main-dark.webp',
+            '/assets/home/home-main-light.webp',
+            '/assets/home/home-sub-dark.webp',
+            '/assets/home/home-sub-light.webp',
         ];
     }
 
@@ -125,7 +114,7 @@ export class HomeComponent implements OnInit, OnDestroy {
                 title: `home.services.content.entry${i}.title`,
                 subtitle: `home.services.content.entry${i}.subtitle`,
                 text: `home.services.content.entry${i}.text`,
-                imgPath: this.serviceImgCollection[i],
+                imgPath: this.serviceImgCollection()[i],
                 service: services[i],
                 authorPath: authors[i]
             }
@@ -145,9 +134,5 @@ export class HomeComponent implements OnInit, OnDestroy {
 
     overridePreviousUrl() {
         this.navigation.setPreviousUrl(`/${BaseRoute.HOME}`);
-    }
-
-    ngOnDestroy() {
-        this.subscriptionThemeObservation$.unsubscribe();
     }
 }

@@ -1,3 +1,4 @@
+/* eslint-disable @angular-eslint/prefer-on-push-component-change-detection */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { AfterViewInit, Component, inject, OnDestroy, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import { ServiceImportsModule } from "../../../../common/helper/service-imports.helper";
