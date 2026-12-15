@@ -1,4 +1,4 @@
-<section class="tava-imprint" ngClass="{{selectedBg}}">
+<section class="tava-imprint" ngClass="{{theme.themeClass()}}">
     <header>
         <h1>{{'modules.imprint.title' | translate}}</h1>
     </header>
@@ -45,7 +45,7 @@
                 {{('z-content-imprint.content.data-open-source.project' | translate) + devData.project}}
             </span>
             <span>
-                {{devData.version}}
+                {{'Version: ' + devData.version}}
             </span>
             <span>
                 <a class="tava-anchor" href="{{devData.contact}}">SUPPORT HUB</a>
