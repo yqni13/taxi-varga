@@ -1,9 +1,8 @@
+/* eslint-disable @angular-eslint/prefer-on-push-component-change-detection */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, inject, ChangeDetectionStrategy } from "@angular/core";
 import { FormBuilder, FormControl, FormGroup, Validators } from "@angular/forms";
 import { filter, Subject, Subscription, tap } from "rxjs";
-import { ThemeOptions } from "../../shared/enums/theme-options.enum";
-import { ObservationService } from "../../shared/services/observation.service";
 import { HttpObservationService } from "../../shared/services/http-observation.service";
 import { Router } from "@angular/router";
 import { AuthService } from "../../api/services/auth.api.service";
@@ -21,6 +20,7 @@ import { BaseRoute } from "../../api/routes/base.route.enum";
 import * as CustomValidators from "../helper/custom-validators";
 import { DrivingAPIService } from "../../api/services/driving.api.service";
 import { MetaFormValidationData } from "../../shared/interfaces/meta-request.interface";
+import { ThemeHandlerService } from "../../shared/services/theme-handler.service";
 
 @Component({
     template: '',
@@ -29,23 +29,22 @@ import { MetaFormValidationData } from "../../shared/interfaces/meta-request.int
 })
 export abstract class BaseServiceComponent implements OnInit, AfterViewInit, OnDestroy {
 
-    protected router = inject(Router);
-    protected fb = inject(FormBuilder);
-    protected auth = inject(AuthService);
-    protected elRef = inject(ElementRef);
-    protected tokenService = inject(TokenService);
-    protected translate = inject(TranslateService);
-    protected observe = inject(ObservationService);
-    protected navigation = inject(NavigationService);
-    protected mailAPIService = inject(MailAPIService);
-    protected datetimeService = inject(DateTimeService);
-    protected snackbar = inject(SnackbarMessageService);
-    protected customTranslate = inject(CustomTranslateService);
-    protected httpObserve = inject(HttpObservationService);
-    protected drivingAPIService = inject(DrivingAPIService);
+    readonly theme = inject(ThemeHandlerService);
+    protected readonly router = inject(Router);
+    protected readonly fb = inject(FormBuilder);
+    protected readonly auth = inject(AuthService);
+    protected readonly elRef = inject(ElementRef);
+    protected readonly tokenService = inject(TokenService);
+    protected readonly translate = inject(TranslateService);
+    protected readonly navigation = inject(NavigationService);
+    protected readonly mailAPIService = inject(MailAPIService);
+    protected readonly datetimeService = inject(DateTimeService);
+    protected readonly snackbar = inject(SnackbarMessageService);
+    protected readonly customTranslate = inject(CustomTranslateService);
+    protected readonly httpObserve = inject(HttpObservationService);
+    protected readonly drivingAPIService = inject(DrivingAPIService);
 
     protected addressOptions = AddressOptions;
-    protected selectedBg = '';
     protected hasOffer = false;
     protected hasToken = false;
     protected hasOrder = false;
@@ -70,34 +69,18 @@ export abstract class BaseServiceComponent implements OnInit, AfterViewInit, OnD
     protected delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
     private scrollAnchor!: HTMLElement;
-    private subscriptionThemeObservation$: Subscription = new Subscription();
     private subscriptionLangObservation$: Subscription = new Subscription();
     private subscriptionHttpObservationEmail$: Subscription = new Subscription();
     private subscriptionHttpObservationError$: Subscription = new Subscription();
 
     async ngOnInit() {
-        this.subscriptionThemeObservation$ = this.observe.themeOption$.pipe(
-            tap((theme: ThemeOptions) => {
-                switch(theme) {
-                    case(ThemeOptions.lightMode): {
-                        this.selectedBg = 'bg-pattern-light';
-                        break;
-                    }
-                    case(ThemeOptions.darkMode):
-                    default: {
-                        this.selectedBg = 'bg-pattern-dark';
-                    }
-                }
-            })
-        ).subscribe();
-
         this.subscriptionLangObservation$ = this.translate.onLangChange.subscribe((val: any) => {
             this.configPickupTimeByLanguage(val.lang);
         });
 
         await this.auth.initSession(this.service);
         this.auth.sendInitRequest().subscribe((response: any) => {
-            // avoid refreshing token after reload of webpage
+            // Avoid refreshing token after reload of webpage.
             const previousUrl = this.navigation.getPreviousUrl();
             if(previousUrl !== 'UNAVAILABLE') {
                 this.tokenService.setToken(response.body?.body.token);
@@ -324,7 +307,6 @@ export abstract class BaseServiceComponent implements OnInit, AfterViewInit, OnD
     }
 
     ngOnDestroy() {
-        this.subscriptionThemeObservation$.unsubscribe();
         this.subscriptionLangObservation$.unsubscribe();
         this.subscriptionHttpObservationDriving$.unsubscribe();
         this.subscriptionHttpObservationEmail$.unsubscribe();

@@ -1,10 +1,9 @@
+/* eslint-disable @angular-eslint/prefer-on-push-component-change-detection */
 import { CommonModule } from "@angular/common";
-import { Component, OnDestroy, OnInit, ChangeDetectionStrategy, inject } from "@angular/core";
+import { Component, ChangeDetectionStrategy, inject } from "@angular/core";
 import { TranslateModule } from "@ngx-translate/core";
-import { ObservationService } from "../../shared/services/observation.service";
-import { Subscription, tap } from "rxjs";
-import { ThemeOptions } from "../../shared/enums/theme-options.enum";
 import * as content from "../../../../public/assets/i18n/privacy-en.json";
+import { ThemeHandlerService } from "../../shared/services/theme-handler.service";
 
 @Component({
     selector: 'app-privacy',
@@ -16,31 +15,11 @@ import * as content from "../../../../public/assets/i18n/privacy-en.json";
     styleUrl: './privacy.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
 })
-export class PrivacyComponent implements OnInit, OnDestroy {
+export class PrivacyComponent {
 
-    private readonly observation = inject(ObservationService);
+    protected readonly theme = inject(ThemeHandlerService);
 
-    protected selectedBg = '';
     protected privacyData: string[] = this.configContentLoop();
-
-    private subscriptionThemeObservation$: Subscription = new Subscription();
-
-    ngOnInit() {
-        this.subscriptionThemeObservation$ = this.observation.themeOption$.pipe(
-            tap((theme: ThemeOptions) => {
-                switch(theme) {
-                    case(ThemeOptions.lightMode): {
-                        this.selectedBg = 'bg-pattern-light';
-                        break;
-                    }
-                    case(ThemeOptions.darkMode):
-                    default: {
-                        this.selectedBg = 'bg-pattern-dark';
-                    }
-                }
-            })
-        ).subscribe();
-    }
 
     private configContentLoop() {
         const usedNumberOfElements = Object.keys(content['z-content-privacy']['headers']);
@@ -49,9 +28,5 @@ export class PrivacyComponent implements OnInit, OnDestroy {
 
     navigateToHeader(id: string) {
         document.getElementById(id)?.scrollIntoView({behavior: 'smooth', block: 'start'});
-    }
-    
-    ngOnDestroy() {
-        this.subscriptionThemeObservation$.unsubscribe();
     }
 }
