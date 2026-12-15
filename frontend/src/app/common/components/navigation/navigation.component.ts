@@ -23,10 +23,10 @@ import { ThemeHandlerService } from "../../../shared/services/theme-handler.serv
 })
 export class NavigationComponent implements OnInit {
 
-    private readonly router = inject(Router);
-    private readonly navigation = inject(NavigationService);
     readonly device = inject(DeviceService);
     readonly theme = inject(ThemeHandlerService);
+    private readonly router = inject(Router);
+    private readonly navigation = inject(NavigationService);
 
     protected routes: CustomRoute[] = [];
     protected preloadImages: string[] = [];

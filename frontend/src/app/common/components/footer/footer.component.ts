@@ -36,7 +36,6 @@ export class FooterComponent implements OnInit, AfterViewInit {
 
     protected showLangOpt = signal(false);
 
-    protected themes = ThemeOption;
     protected LangOptEnum = LanguageOption;
     protected creatorURL = 'https://yqni13.com';
     protected routes: CustomRoute[] = [];

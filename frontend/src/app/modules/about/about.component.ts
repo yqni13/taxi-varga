@@ -19,7 +19,7 @@ import { ThemeHandlerService } from "../../shared/services/theme-handler.service
 })
 export class AboutComponent implements OnInit {
 
-    protected readonly theme = inject(ThemeHandlerService);
+    readonly theme = inject(ThemeHandlerService);
     private readonly assetsPreloadService = inject(AssetsPreloadService);
 
     protected images: string[] = [];

@@ -1,6 +1,6 @@
 /* eslint-disable @angular-eslint/prefer-on-push-component-change-detection */
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, inject, ChangeDetectionStrategy, computed } from "@angular/core";
+import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, inject, ChangeDetectionStrategy } from "@angular/core";
 import { FormBuilder, FormControl, FormGroup, Validators } from "@angular/forms";
 import { filter, Subject, Subscription, tap } from "rxjs";
 import { HttpObservationService } from "../../shared/services/http-observation.service";
@@ -29,11 +29,11 @@ import { ThemeHandlerService } from "../../shared/services/theme-handler.service
 })
 export abstract class BaseServiceComponent implements OnInit, AfterViewInit, OnDestroy {
 
+    readonly theme = inject(ThemeHandlerService);
     protected readonly router = inject(Router);
     protected readonly fb = inject(FormBuilder);
     protected readonly auth = inject(AuthService);
     protected readonly elRef = inject(ElementRef);
-    protected readonly theme = inject(ThemeHandlerService);
     protected readonly tokenService = inject(TokenService);
     protected readonly translate = inject(TranslateService);
     protected readonly navigation = inject(NavigationService);
@@ -43,8 +43,6 @@ export abstract class BaseServiceComponent implements OnInit, AfterViewInit, OnD
     protected readonly customTranslate = inject(CustomTranslateService);
     protected readonly httpObserve = inject(HttpObservationService);
     protected readonly drivingAPIService = inject(DrivingAPIService);
-
-    protected readonly selectedBg = computed(() => this.theme.isDarkMode() ? 'bg-pattern-dark' : 'bg-pattern-light');
 
     protected addressOptions = AddressOptions;
     protected hasOffer = false;
