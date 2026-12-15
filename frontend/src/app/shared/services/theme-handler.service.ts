@@ -18,6 +18,7 @@ export class ThemeHandlerService {
     initTheme() {
         const theme: ThemeOption = this.checkThemeSettings();
         this.setThemeSettings(theme ? theme : ThemeOption.DARK);
+        this.loadHomeInitBg();
     }
 
     switchTheme() {
@@ -57,5 +58,12 @@ export class ThemeHandlerService {
         if (this.isBrowser && this.isLocalStorageAvailable) {
             localStorage.setItem(this.alias, resolved);
         }
+    }
+
+    private loadHomeInitBg() {
+        const img = new Image();
+        img.src = this.isDarkMode()
+            ? '/assets/home/home-main-dark.webp'
+            : '/assets/home/home-main-light.webp';
     }
 }

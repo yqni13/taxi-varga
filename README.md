@@ -1,5 +1,5 @@
 # yqni13 | $\texttt{\color{seagreen}{TAXI-VARGA}}$
-### $\textsf{\color{brown}{v3.2.15}}$
+### $\textsf{\color{brown}{v3.2.16}}$
 
 <br><br>
 
@@ -238,11 +238,12 @@ $ npm run lint
 ## 📈 $\textsf{\color{salmon}Updates}$
 [see changelog for all updates](CHANGELOG.md)
 
-$\textsf{[v3.2.12\ =>\ {\textbf{\color{brown}v3.2.15}]}}$ app
+$\textsf{[v3.2.12\ =>\ {\textbf{\color{brown}v3.2.16}]}}$ app
 - $\textsf{\color{orange}Patch:}$ Updated:
   + loading strategies for components & media (lazy loading all except necessities)
   + services to handle theme/device/language and where to init
   + styling for light mode (background + colors)
+  + responsive layout & "home" background load timing
 
 <br>
 

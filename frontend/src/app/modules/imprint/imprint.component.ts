@@ -6,6 +6,7 @@ import { CommonModule } from "@angular/common";
 import { BaseRoute } from "../../api/routes/base.route.enum";
 import { AssetsPreloadService } from "../../shared/services/assets-preload.service";
 import { ThemeHandlerService } from "../../shared/services/theme-handler.service";
+import { default as metaData } from "../../../../package.json";
 
 @Component({
     selector: 'tava-imprint',
@@ -27,7 +28,7 @@ export class ImprintComponent implements OnInit {
     protected isPreloading = true;
     protected devData = {
         project: 'taxi-varga',
-        version: 'v3.2.15',
+        version: metaData.version,
         github: 'https://github.com/yqni13/taxi-varga/tree/production',
         portfolio: 'https://yqni13.com',
         contact: BaseRoute.SUPPORT
