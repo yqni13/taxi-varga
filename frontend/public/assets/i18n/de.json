@@ -22,6 +22,12 @@
                 "success-title": "DANKE FÜR IHRE ANFRAGE"
             }
         },
+        "modal": {
+            "info": "Info",
+            "warning": "Warnung",
+            "success": "Erfolg",
+            "error": "Fehler"
+        },
         "navigation": {
             "about": "Profil",
             "home": "Startseite",
@@ -242,7 +248,7 @@
                         "subtitle": "Wien & Leobersdorf",
                         "title": "spontane\nPauschalfahrt"
                     },
-                    "snackbar-info": {
+                    "modal-info": {
                         "geolocation": {
                             "text": "Der Standort wird mittels GPS-Modul oder Internet-Zugang ermittelt. Deaktivieren Sie jegliche Software zur Veränderung des Standortes (z.B.: Tor-Browser, VPN, etc.). Sollte Ihr Internet-Browser die Standortermittlung NICHT unterstützen, empfehlen wir die Verwendung von 'Google Chrome'.",
                             "title": "Standortermittlung"
