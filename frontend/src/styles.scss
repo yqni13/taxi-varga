@@ -5,10 +5,11 @@
 @use 'stylesheets/media.scss';
 @use 'stylesheets/icons.scss';
 
+@import 'lenis/dist/lenis.css';
+
 
 html {
     scrollbar-width: none;
-    scroll-behavior: smooth;
     cursor: context-menu;
     user-select: none;
     -webkit-user-select: none;

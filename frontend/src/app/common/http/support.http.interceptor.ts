@@ -1,8 +1,9 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { inject, Injectable } from "@angular/core";
-import { SnackbarMessageService } from "../../shared/services/snackbar.service";
+import { ModalService } from "../../shared/services/modal.service";
 import { HttpObservationService } from "../../shared/services/http-observation.service";
 import { HttpResponse } from "@angular/common/http";
-import { SnackbarOption } from "../../shared/enums/snackbar-options.enum";
+import { ModalOption } from "../../shared/enums/modal-options.enum";
 import { SupportRoute } from "../../api/routes/support.route.enum";
 
 @Injectable({
@@ -10,7 +11,7 @@ import { SupportRoute } from "../../api/routes/support.route.enum";
 })
 export class SupportHttpInterceptor {
 
-    private readonly snackbarService = inject(SnackbarMessageService);
+    private readonly modal = inject(ModalService);
     private readonly httpObservationService = inject(HttpObservationService);
 
     async handleSupportResponse(httpBody: HttpResponse<any>) {
@@ -19,19 +20,19 @@ export class SupportHttpInterceptor {
         } else if (httpBody.url?.includes(`/${SupportRoute.FEEDBACK}/create`)) {
             this.httpObservationService.setFeedbackStatus(true);
             const path = 'validation.frontend.interceptor.support-feedback-confirm';
-            this.snackbarService.notify({
+            this.modal.notify({
                 title: path,
                 autoClose: true,
-                type: SnackbarOption.SUCCESS,
+                type: ModalOption.SUCCESS,
                 displayTime: 1500
             });
         } else if(httpBody.url?.includes(`/${SupportRoute.TICKETS}/create`)) {
             this.httpObservationService.setSupportStatus(true);
-            this.snackbarService.notify({
+            this.modal.notify({
                 title: 'validation.frontend.support.title',
                 text: 'validation.frontend.support.text',
                 autoClose: false,
-                type: SnackbarOption.SUCCESS,
+                type: ModalOption.SUCCESS,
             });
         }
     }

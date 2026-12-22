@@ -812,7 +812,8 @@
             text-align: end;
             #tava-home-sub-wrapper {
                 padding: sass.$space15 sass.$space25;
-                width: calc(100vw - (sass.$space25 * 2) - 5vw); // 5vw as buffer
+                min-width: 400px;
+                width: calc(100vw - (sass.$space25 * 2) - 25vw); // 5vw as buffer
             }
         }
         .home-service {
@@ -1016,11 +1017,11 @@
         }
     }
 
-    .tava-component-snackbar {
+    .tava-component-modal {
         align-items: center!important;
     }
 
-    .tava-snackbar-container {
+    .tava-modal-container {
         margin: sass.$space15 0 0 0!important;
     }
 
@@ -1080,6 +1081,12 @@
                 width: 100%;
                 justify-content: center;
                 margin: 0!important;
+            }
+            #tava-home-sub-wrapper {
+                $padding-side: 15px;
+                padding: sass.$space15 $padding-side;
+                min-width: auto;
+                width: calc(100vw - ($padding-side * 2) - 8vw);
             }
         }
         .home-service {

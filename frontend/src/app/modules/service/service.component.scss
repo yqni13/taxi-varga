@@ -163,7 +163,7 @@
         padding: sass.$space15;
         font-style: italic;
         p {
-            color: var(--theme-snackbar-warning)!important;
+            color: var(--theme-modal-warning)!important;
             opacity: var(--warning-opacity);
             text-shadow: 1px 1px 5px var(--warning-shadow);
             margin: calc(sass.$space5 / 2);

@@ -24,7 +24,7 @@ import { StayTimeValidatorParams, TimeRangeValidatorParams } from "../../../../s
 })
 export class ServiceDestinationComponent extends BaseServiceComponent implements OnInit, AfterViewInit {
 
-    protected override snackbarTextMail = 'laszlovarga@gmx.at';
+    protected override modalTextMail = 'laszlovarga@gmx.at';
 
     private timeRangeParams: TimeRangeValidatorParams = {
         service: this.datetimeService,

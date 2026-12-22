@@ -40,7 +40,7 @@ export class ServiceGolfComponent extends BaseServiceComponent implements OnInit
     protected dropoffTimeByLangStatic = "";
     protected minStayStamp$ = new ReplaySubject<string>();
     protected maxStayStamp$ = new ReplaySubject<string>();
-    protected override snackbarTextMail = 'laszlovarga@gmx.at';
+    protected override modalTextMail = 'laszlovarga@gmx.at';
 
     private stayTimeParams: StayTimeValidatorParams = {
         service: this.datetimeService,

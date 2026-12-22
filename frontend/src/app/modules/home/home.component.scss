@@ -76,7 +76,7 @@ section {
     .tava-home-main-text {
         display: flex;
         flex-direction: column;
-        backdrop-filter: blur(3px);
+        backdrop-filter: blur(5px);
         border: 2px outset var(--theme-low-opacity-green);
         border-radius: 16px;
     }
@@ -150,7 +150,7 @@ section {
 #tava-home-sub-wrapper {
     flex-direction: column;
     align-items: end;
-    backdrop-filter: blur(3px);
+    backdrop-filter: blur(5px);
     border-radius: 15px;
     border: 2px outset var(--theme-low-opacity-green);
     div {

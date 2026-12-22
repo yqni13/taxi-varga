@@ -1,10 +1,11 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { SupportHttpInterceptor } from './common/http/support.http.interceptor';
 import { HttpEvent, HttpHandlerFn, HttpRequest, HttpResponse, HttpStatusCode } from "@angular/common/http";
 import { inject } from "@angular/core";
 import { catchError, Observable, tap, throwError } from "rxjs";
 import { HttpObservationService } from "./shared/services/http-observation.service";
-import { SnackbarMessageService } from "./shared/services/snackbar.service";
-import { SnackbarOption } from "./shared/enums/snackbar-options.enum";
+import { ModalService } from "./shared/services/modal.service";
+import { ModalOption } from "./shared/enums/modal-options.enum";
 import { Router } from "@angular/router";
 import * as Helper from "./common/helper/common.helper";
 import { ServiceRoute } from "./api/routes/service.route.enum";
@@ -13,7 +14,7 @@ import { SupportRoute } from "./api/routes/support.route.enum";
 export function appHttpInterceptor(req: HttpRequest<any>, next: HttpHandlerFn): Observable<HttpEvent<any>> {
     const httpObservationService = inject(HttpObservationService);
     const supportIntercept = inject(SupportHttpInterceptor);
-    const snackbarService = inject(SnackbarMessageService);
+    const modal = inject(ModalService);
     const router = inject(Router);
     const helper = Helper;
     const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -45,18 +46,18 @@ export function appHttpInterceptor(req: HttpRequest<any>, next: HttpHandlerFn): 
                 } else if(httpbody.url?.includes('/mailing/send')) {
                     await delay(1000);
                     httpObservationService.setEmailStatus(true);
-                    snackbarService.notify({
+                    modal.notify({
                         title: 'common.interceptor.email.success-title',
                         text: 'common.interceptor.email.success-text',
                         autoClose: false,
                         mail: httpbody.body.body.response.sender,
-                        type: SnackbarOption.SUCCESS,
+                        type: ModalOption.SUCCESS,
                     })
                 }
             }
         }),
         catchError((response) => {
-            handleError(response, httpObservationService, supportIntercept, snackbarService, router, helper).catch((err) => {
+            handleError(response, httpObservationService, supportIntercept, modal, router, helper).catch((err) => {
                 console.error('Error handling failed', err);
             })
 
@@ -65,7 +66,7 @@ export function appHttpInterceptor(req: HttpRequest<any>, next: HttpHandlerFn): 
     )
 }
 
-export async function handleError(response: any, httpObservationService: HttpObservationService, supportIntercept: SupportHttpInterceptor, snackbarService: SnackbarMessageService, router: Router, helper: any) {
+export async function handleError(response: any, httpObservationService: HttpObservationService, supportIntercept: SupportHttpInterceptor, modal: ModalService, router: Router, helper: any) {
     const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
     const path = 'validation.backend';
 
@@ -115,11 +116,11 @@ export async function handleError(response: any, httpObservationService: HttpObs
                 }
             }
         })
-        snackbarService.notify({
+        modal.notify({
             title: `${path}.header.InternalServerException`,
             text: `${path}.data.${errorText}`,
             autoClose: false,
-            type: SnackbarOption.ERROR
+            type: ModalOption.ERROR
         })
     } 
     // SERVER CONNECTION
@@ -137,11 +138,11 @@ export async function handleError(response: any, httpObservationService: HttpObs
                 }
             }
         })
-        snackbarService.notify({
+        modal.notify({
             title: `${path}.header.InternalServerException`,
             text: `${path}.data.${errorText}`,
             autoClose: false,
-            type: SnackbarOption.ERROR
+            type: ModalOption.ERROR
         })
     } 
     // PROPERTY VALIDATION
@@ -154,41 +155,41 @@ export async function handleError(response: any, httpObservationService: HttpObs
                     const sub = String(data.msg).substring(0, String(data.msg).indexOf('/'));
                     route = String(data.msg).replace(sub, '');
                 }
-                snackbarService.notify({
+                modal.notify({
                     title: `${path}.header.${response.error.headers.error}`,
                     text: `${path}.data.${data.msg}`,
                     autoClose: false,
-                    type: SnackbarOption.ERROR,
+                    type: ModalOption.ERROR,
                 })
             })
             helper.navigateWithRoute(route, router);
         } else {
-            snackbarService.notify({
+            modal.notify({
                 title: `${path}.header.${response.error.headers.error}`,
                 text: `${path}.data.${response.error.headers.message}`,
                 autoClose: false,
-                type: SnackbarOption.ERROR,
+                type: ModalOption.ERROR,
             })
         }
     }
     // MAINTENANCE HANDLING
     else if(response.status === 598) {
-        snackbarService.notify({
+        modal.notify({
             title: `${path}.header.${response.error.headers.error}`,
             text: `${path}.data.${response.error.headers.message}`,
             phone: '+436644465466',
             autoClose: false,
-            type: SnackbarOption.ERROR,
+            type: ModalOption.ERROR,
         })
         helper.navigateWithRoute('/service', router);
     }
     // OTHER VALIDATION
     else if(response.status > 400 && response.status <= 599) {
-        snackbarService.notify({
+        modal.notify({
             title: `${path}.header.${response.error.headers.error}`,
             text: `${path}.data.${response.error.headers.message}`,
             autoClose: false,
-            type: SnackbarOption.ERROR,
+            type: ModalOption.ERROR,
         })
     }
 
