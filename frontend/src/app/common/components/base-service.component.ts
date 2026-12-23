@@ -21,6 +21,7 @@ import * as CustomValidators from "../helper/custom-validators";
 import { DrivingAPIService } from "../../api/services/driving.api.service";
 import { MetaFormValidationData } from "../../shared/interfaces/meta-request.interface";
 import { ThemeHandlerService } from "../../shared/services/theme-handler.service";
+import { SmoothScrollService } from "../../shared/services/smoothscroll.service";
 
 @Component({
     template: '',
@@ -43,6 +44,7 @@ export abstract class BaseServiceComponent implements OnInit, AfterViewInit, OnD
     protected readonly customTranslate = inject(CustomTranslateService);
     protected readonly httpObserve = inject(HttpObservationService);
     protected readonly drivingAPIService = inject(DrivingAPIService);
+    private readonly smoothScroll = inject(SmoothScrollService);
 
     protected addressOptions = AddressOptions;
     protected hasOffer = false;
@@ -133,8 +135,7 @@ export abstract class BaseServiceComponent implements OnInit, AfterViewInit, OnD
 
     scrollToTop() {
         if(this.scrollAnchor && document.scrollingElement !== null) {
-            this.scrollAnchor.scrollTo(0,0);
-            document.scrollingElement.scrollTop = 0;
+            this.smoothScroll.navigateGlobal(0);
         }
     }
 

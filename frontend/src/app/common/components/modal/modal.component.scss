@@ -18,7 +18,7 @@
         color: var(--theme-modal-error);
     }
 
-    .tava-modal-btn-wrapper {
+    .tava-modal-btn-wrapper button {
         border-color: sass.$color-border-error;
         &:hover {
             border-color: var(--theme-modal-error);
@@ -31,7 +31,7 @@
         color: var(--theme-modal-info);
     }
 
-    .tava-modal-btn-wrapper {
+    .tava-modal-btn-wrapper button {
         border-color: sass.$color-border-info;
         &:hover {
             border-color: var(--theme-modal-info);
@@ -44,7 +44,7 @@
         color: var(--theme-modal-success);
     }
 
-    .tava-modal-btn-wrapper {
+    .tava-modal-btn-wrapper button {
         border-color: sass.$color-border-success;
         &:hover {
             border-color: var(--theme-modal-success);
@@ -57,7 +57,7 @@
         color: var(--theme-modal-warning);
     }
 
-    .tava-modal-btn-wrapper {
+    .tava-modal-btn-wrapper button {
         border-color: sass.$color-border-warning;
         &:hover {
             border-color: var(--theme-modal-warning);
@@ -130,7 +130,10 @@
     align-items: center;
     padding: 12px;
 
-    .tava-modal-btn-wrapper {
+    .tava-modal-btn-wrapper button {
+        margin: 0;
+        padding: 0;
+        background-color: transparent;
         display: flex;
         border-width: 1px;
         border-style: solid;
@@ -139,6 +142,11 @@
 
         i {
             margin: 3px;
+            @media screen and (width > sass.$device-tablet-landscape) {
+                &:active {
+                    transform: scale(0.85);
+                }
+            }
         }
     }
 

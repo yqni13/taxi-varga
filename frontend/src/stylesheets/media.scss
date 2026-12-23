@@ -813,7 +813,7 @@
             #tava-home-sub-wrapper {
                 padding: sass.$space15 sass.$space25;
                 min-width: 400px;
-                width: calc(100vw - (sass.$space25 * 2) - 25vw); // 5vw as buffer
+                width: calc(100vw - (sass.$space25 * 2) - 25vw); // 25vw as buffer
             }
         }
         .home-service {

@@ -12,9 +12,8 @@ export class ModalService {
     private readonly customTranslate = inject(CustomTranslateService);
 
     private readonly notifications = signal<ModalNotification[]>([]);
-    private readonly hasMockNotification = signal(false);
     readonly activeNotifications = computed(() => this.notifications());
-    readonly isActive = computed(() => this.notifications().length > 0 || this.hasMockNotification());
+    readonly isActive = computed(() => this.notifications().length > 0);
 
     notify(notification: ModalNotification) {
         if(notification.autoClose && !notification.displayTime) {

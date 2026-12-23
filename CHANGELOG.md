@@ -280,7 +280,7 @@ $\textsf{[v1.9.0\ =>\ v1.9.4]}$ app
 - $\textsf{\color{orange}Patch:}$ Updated:
   + custom translation service (including dynamic translation values).
   + mail translations + bugfixes (missing airport translation).
-  + simplified snackbar (modal) message service including centralized translations.
+  + simplified snackbar[deprecated, v3.3.2] (modal) message service including centralized translations.
   + validation translation data distributed across separate files. 
 
 <br>
