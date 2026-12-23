@@ -22,6 +22,12 @@
                 "success-title": "THANK YOU FOR REQUESTING"
             }
         },
+        "modal": {
+            "info": "Info",
+            "warning": "Warning",
+            "success": "Success",
+            "error": "Error"
+        },
         "navigation": {
             "about": "About",
             "home": "Home",
@@ -242,7 +248,7 @@
                         "subtitle": "Vienna & Leobersdorf",
                         "title": "Spontaneous drive"
                     },
-                    "snackbar-info": {
+                    "modal-info": {
                         "geolocation": {
                             "text": "The location is determined by means of a GPS module or Internet access. Disable any software that changes the location (e.g.: Tor browser, VPN, etc.). If your internet browser does NOT support location detection, we recommend using 'Google Chrome'.",
                             "title": "Location detection"

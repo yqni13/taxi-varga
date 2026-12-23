@@ -9,8 +9,8 @@ import { AuthService } from "../../api/services/auth.api.service";
 import { TranslateService } from "@ngx-translate/core";
 import { DateTimeService } from "../../shared/services/datetime.service";
 import { ServiceRoute } from "../../api/routes/service.route.enum";
-import { SnackbarOption } from "../../shared/enums/snackbar-options.enum";
-import { SnackbarMessageService } from "../../shared/services/snackbar.service";
+import { ModalOption } from "../../shared/enums/modal-options.enum";
+import { ModalService } from "../../shared/services/modal.service";
 import { NavigationService } from "../../shared/services/navigation.service";
 import { TokenService } from "../../shared/services/token.service";
 import { CustomTranslateService } from "../../shared/services/custom-translate.service";
@@ -21,6 +21,7 @@ import * as CustomValidators from "../helper/custom-validators";
 import { DrivingAPIService } from "../../api/services/driving.api.service";
 import { MetaFormValidationData } from "../../shared/interfaces/meta-request.interface";
 import { ThemeHandlerService } from "../../shared/services/theme-handler.service";
+import { SmoothScrollService } from "../../shared/services/smoothscroll.service";
 
 @Component({
     template: '',
@@ -39,10 +40,11 @@ export abstract class BaseServiceComponent implements OnInit, AfterViewInit, OnD
     protected readonly navigation = inject(NavigationService);
     protected readonly mailAPIService = inject(MailAPIService);
     protected readonly datetimeService = inject(DateTimeService);
-    protected readonly snackbar = inject(SnackbarMessageService);
+    protected readonly modal = inject(ModalService);
     protected readonly customTranslate = inject(CustomTranslateService);
     protected readonly httpObserve = inject(HttpObservationService);
     protected readonly drivingAPIService = inject(DrivingAPIService);
+    private readonly smoothScroll = inject(SmoothScrollService);
 
     protected addressOptions = AddressOptions;
     protected hasOffer = false;
@@ -63,8 +65,8 @@ export abstract class BaseServiceComponent implements OnInit, AfterViewInit, OnD
     protected metaForm: FormGroup = new FormGroup({});
     protected service!: ServiceRoute;
     protected subscriptionHttpObservationDriving$: Subscription = new Subscription();
-    protected snackbarTextMail?: string;
-    protected snackbarTextPhone?: string;
+    protected modalTextMail?: string;
+    protected modalTextPhone?: string;
     protected window = document.defaultView;
     protected delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -84,13 +86,13 @@ export abstract class BaseServiceComponent implements OnInit, AfterViewInit, OnD
             const previousUrl = this.navigation.getPreviousUrl();
             if(previousUrl !== 'UNAVAILABLE') {
                 this.tokenService.setToken(response.body?.body.token);
-                this.snackbar.notify({
+                this.modal.notify({
                     title: `modules.service.content.${this.service}.info.title`,
                     text: `modules.service.content.${this.service}.info.text`,
                     autoClose: false,
-                    phone: this.snackbarTextPhone,
-                    mail: this.snackbarTextMail,
-                    type: SnackbarOption.INFO
+                    phone: this.modalTextPhone,
+                    mail: this.modalTextMail,
+                    type: ModalOption.INFO
                 })
                 this.hasToken = true;
             } else {
@@ -133,8 +135,7 @@ export abstract class BaseServiceComponent implements OnInit, AfterViewInit, OnD
 
     scrollToTop() {
         if(this.scrollAnchor && document.scrollingElement !== null) {
-            this.scrollAnchor.scrollTo(0,0);
-            document.scrollingElement.scrollTop = 0;
+            this.smoothScroll.navigateGlobal(0);
         }
     }
 
