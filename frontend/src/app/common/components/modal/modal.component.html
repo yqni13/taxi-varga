@@ -1,0 +1,35 @@
+<div
+	class="tava-modal-container"
+	[ngClass]="'modal-' + notification().type"
+	[attr.role]="notification().type === ModalOptionEnum.ERROR ? 'alertdialog' : 'dialog'"
+	[aria-modal]="true"
+>
+	<div class="tava-modal-content" [ngClass]="!!notification().text ? 'tava-multiline' : 'tava-singleline'">
+			<div class="tava-modal-title">
+			<span>{{('common.modal.' + notification().type) | translate}}: </span>
+			<h4>{{notification().title}}</h4>
+			</div>
+			@if (!!notification().text) {
+			<div class="tava-modal-text">
+				{{notification().text}}
+				@if (notification().phone) {
+				<a href="tel:{{notification().phone}}">{{notification().phone}}</a>
+				}
+				@if (notification().mail) {
+				<a href="mailto:{{notification().mail}}">{{notification().mail}}</a>
+				}
+			</div>
+			}
+	</div>
+	@if (!notification().autoClose) {
+		<div class="tava-modal-btn">
+			<div class="tava-modal-btn-wrapper">
+				<button
+					(click)="modal.close(notification())"
+					(keydown.enter)="modal.close(notification())"
+					[tabIndex]="0"
+				><i class="icon-closeX icon-base"></i></button>
+			</div>
+		</div>
+	}
+</div>

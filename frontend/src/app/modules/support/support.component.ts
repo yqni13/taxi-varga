@@ -13,11 +13,11 @@ import { SupportDeviceOption } from "../../api/enums/device-option.support.enum"
 import { filter, Subscription, tap } from "rxjs";
 import { AuthService } from "../../api/services/auth.api.service";
 import { SupportAPIService } from "../../api/services/support.api.service";
-import { SnackbarMessageService } from "../../shared/services/snackbar.service";
+import { ModalService } from "../../shared/services/modal.service";
 import { HttpObservationService } from "../../shared/services/http-observation.service";
 import { HttpResponse } from "@angular/common/http";
 import { SupportRatingResponse } from "../../api/interfaces/support.interface";
-import { SnackbarOption } from "../../shared/enums/snackbar-options.enum";
+import { ModalOption } from "../../shared/enums/modal-options.enum";
 import { SupportInitEditParams, SupportFeedbackData, SupportTicketData } from "./support-form.interface";
 import { CastAbstract2FormControlPipe } from "../../common/pipes/cast-abstract2form-control.pipe";
 import { StarRatingComponent } from "../../common/components/star-rating/star-rating.component";
@@ -53,7 +53,7 @@ export class SupportComponent implements OnInit, AfterViewInit, OnDestroy {
     private readonly translate = inject(TranslateService);
     private readonly navigation = inject(NavigationService);
     private readonly supportApi = inject(SupportAPIService);
-    private readonly snackbar = inject(SnackbarMessageService);
+    private readonly modal = inject(ModalService);
     private readonly httpObservation = inject(HttpObservationService);
 
     private readonly fileInput = viewChild<ElementRef>('fileInput');
@@ -74,9 +74,9 @@ export class SupportComponent implements OnInit, AfterViewInit, OnDestroy {
         [SupportOption.SUPPORT]: 'icon-support icon-base'
     };
     protected ticketOptionStylings: Record<string, Record<string, any>> = {
-        [SupportOption.BUG]: {'color': 'var(--theme-snackbar-error)'},
-        [SupportOption.FEEDBACK]: {'color': 'var(--theme-snackbar-warning)'},
-        [SupportOption.SUPPORT]: {'color': 'var(--theme-snackbar-info)'},
+        [SupportOption.BUG]: {'color': 'var(--theme-modal-error)'},
+        [SupportOption.FEEDBACK]: {'color': 'var(--theme-modal-warning)'},
+        [SupportOption.SUPPORT]: {'color': 'var(--theme-modal-info)'},
     };
 
     private subscriptionHttpObservationSupport$: Subscription = new Subscription();
@@ -239,10 +239,10 @@ export class SupportComponent implements OnInit, AfterViewInit, OnDestroy {
     onSubmit() {
         this.supportForm.markAllAsTouched();
         if(this.supportForm.invalid) {
-            this.snackbar.notify({
+            this.modal.notify({
                 title: this.translate.instant('validation.frontend.form.check-data'),
                 autoClose: true,
-                type: SnackbarOption.WARNING,
+                type: ModalOption.WARNING,
                 displayTime: 2000
             });
             this.navigation.scrollToTop(this.anchor, document);

@@ -1,5 +1,5 @@
 # yqni13 | $\texttt{\color{seagreen}{TAXI-VARGA}}$
-### $\textsf{\color{brown}{v3.2.16}}$
+### $\textsf{\color{brown}{v3.3.2}}$
 
 <br><br>
 
@@ -80,7 +80,7 @@ node server.js
 | 🖼️ Preload | Customized image/video preload |
 | 🔐 Encryption | Asymmetric/hybrid (RSA/AES) encrypted requests |
 | 📧 Email | Email service with node.js & nodemailer |
-| 🗯️ Notification | Customized snackbar + extended translation service |
+| 🗯️ Notification | Customized modal + extended translation service |
 | 🎨 Themes | Customized theme options (dark/light mode) |
 | 📱 Design | Responsive design 320px > width < 1800px supported via flexbox & media queries |
 
@@ -88,7 +88,7 @@ node server.js
 
 ### $\textsf{\color{teal}Customized form}$
 
-All services take input for calculating the offer based on addresses, timestamps and checkboxes/radio buttons, as well as customer data such as name, email, phone number and notes. For full control, custom form components in combination with custom validation are used. The example of figure 2 shows built-in required-validator as well as custom time-related validation to be highlighted via red warning symbol and regarding validation message. Data validated by the backend informs the user via a (custom) snackbar message of any invalid input.
+All services take input for calculating the offer based on addresses, timestamps and checkboxes/radio buttons, as well as customer data such as name, email, phone number and notes. For full control, custom form components in combination with custom validation are used. The example of figure 2 shows built-in required-validator as well as custom time-related validation to be highlighted via red warning symbol and regarding validation message. Data validated by the backend informs the user via a (custom) modal message of any invalid input.
 
 <div align="center">
     <img src="frontend/public/assets/docs/custom_forms_validation.jpg" alt="404 no picture found">
@@ -238,12 +238,11 @@ $ npm run lint
 ## 📈 $\textsf{\color{salmon}Updates}$
 [see changelog for all updates](CHANGELOG.md)
 
-$\textsf{[v3.2.12\ =>\ {\textbf{\color{brown}v3.2.16}]}}$ app
+$\textsf{[v3.2.16\ =>\ {\textbf{\color{brown}v3.3.2}]}}$ app
+- $\textsf{\color{teal}Addition:}$ Added smooth scrolling (lenis lib) and lock/unlock logic to freeze background on active modals.
 - $\textsf{\color{orange}Patch:}$ Updated:
-  + loading strategies for components & media (lazy loading all except necessities)
-  + services to handle theme/device/language and where to init
-  + styling for light mode (background + colors)
-  + responsive layout & "home" background load timing
+  + "samples" card-components shadow styling
+  + modal service + component signal-based logic
 
 <br>
 
