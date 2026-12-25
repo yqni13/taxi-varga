@@ -12,8 +12,8 @@
 						</div>
 						<a
 							[attr.aria-disabled]="true"
-							(click)="navigateToHeader('tava-privacy-id-' + head)"
-							(keydown.enter)="navigateToHeader('tava-privacy-id-' + head)"
+							(click)="smoothScroll.navigateGlobal('tava-privacy-id-' + head)"
+							(keydown.enter)="smoothScroll.navigateGlobal('tava-privacy-id-' + head)"
 						>{{'z-content-privacy.headers.' + head | translate}}</a>
 					</div>
 				</li>
@@ -25,8 +25,8 @@
 					</div>
 					<a
 						[attr.aria-disabled]="true"
-						(click)="navigateToHeader('tava-privacy-id-complaint')"
-						(keydown.enter)="navigateToHeader('tava-privacy-id-complaint')"
+						(click)="smoothScroll.navigateGlobal('tava-privacy-id-complaint')"
+						(keydown.enter)="smoothScroll.navigateGlobal('tava-privacy-id-complaint')"
 					>{{'z-content-privacy.headers.complaint' | translate}}</a>
 				</div>
 			</li>

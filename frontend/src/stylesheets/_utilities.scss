@@ -11,6 +11,12 @@ $color-default-white: #ffffff;
 $color-valid-red: #ea2222;
 $color-fullscale-bg: #181818;
 
+$color-forbidden-light: #fff;
+$color-forbidden-dark: #000;
+
+$color-neumorphism-white: #bebebe;
+$color-neumorphism-grey: #dfdfdf36;
+
 $color-in-light: #e0e0e0;
 $color-out-light: #dbdddf;
 $color-in-dark: #424242;
@@ -42,7 +48,7 @@ $color-grey-lightmode: #999999;
 $color-icon-sun: #dba800;
 $color-icon-moon: #b17a0b;
 
-/* snackbar color definitions */
+/* modal color definitions */
 $color-border-error: #810000;
 $color-lightmode-error: #b01515;
 $color-darkmode-error: #d62323;
@@ -58,6 +64,9 @@ $color-darkmode-success: #006005;
 $color-border-warning: #673d07;
 $color-lightmode-warning: #f5900c;
 $color-darkmode-warning: #b17a0b;
+
+$low-opacity-lightmode-grey: oklch(33.265% 0.0038 264.586 / 0.08);
+$low-opacity-darkmode-shadow: oklch(34.373% 0.00418 16.847 / 0.125);
 
 /* COLOR PALETTE :DARK: */
 $color-dark-background: $color-fullscale-bg;

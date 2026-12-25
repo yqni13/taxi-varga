@@ -1,3 +1,5 @@
+/* eslint-disable @angular-eslint/prefer-on-push-component-change-detection */
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { CommonModule } from "@angular/common";
 import { AfterViewInit, Component, ElementRef, EventEmitter, forwardRef, Input, OnDestroy, OnInit, ChangeDetectionStrategy, inject, viewChild, viewChildren, output } from "@angular/core";
 import { FormControl, NG_VALUE_ACCESSOR, ReactiveFormsModule } from "@angular/forms";

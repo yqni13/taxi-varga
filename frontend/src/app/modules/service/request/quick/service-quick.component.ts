@@ -14,7 +14,7 @@ import { DatetimeOption } from "../../../../shared/enums/datetime-options.enum";
 import { environment } from "../../../../../environments/environment";
 import { DomSanitizer, SafeResourceUrl } from "@angular/platform-browser";
 import * as Utils from "../../../../common/helper/common.helper";
-import { SnackbarOption } from "../../../../shared/enums/snackbar-options.enum";
+import { ModalOption } from "../../../../shared/enums/modal-options.enum";
 import { StayTimeValidatorParams, TimeRangeValidatorParams } from "../../../../shared/interfaces/custom-validators.interface";
 import { AddressAPIService } from "../../../../api/services/address.api.service";
 import { AddressDetailsData, AddressDetailsResponse } from "../../../../api/interfaces/address-response.interface";
@@ -324,11 +324,11 @@ export class ServiceQuickComponent extends BaseServiceComponent implements OnIni
     }
 
     displayGeolocationInfo() {
-        this.snackbar.notify({
-            title: 'modules.service.content.quick.snackbar-info.geolocation.title',
-            text: 'modules.service.content.quick.snackbar-info.geolocation.text',
+        this.modal.notify({
+            title: 'modules.service.content.quick.modal-info.geolocation.title',
+            text: 'modules.service.content.quick.modal-info.geolocation.text',
             autoClose: false,
-            type: SnackbarOption.INFO
+            type: ModalOption.INFO
         })
     }
 

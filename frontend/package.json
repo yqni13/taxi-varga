@@ -1,6 +1,6 @@
 {
   "name": "taxi-varga",
-  "version": "3.2.16",
+  "version": "3.3.2",
   "scripts": {
     "ng": "ng",
     "start": "node ./set-env.dev.ts && ng serve --open",
@@ -32,6 +32,7 @@
     "crypto-js": "^4.2.0",
     "express": "^4.18.2",
     "http-proxy-middleware": "^3.0.5",
+    "lenis": "^1.3.32",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "underscore": "^1.13.7",

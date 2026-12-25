@@ -13,7 +13,7 @@
 }
 
 #gps-invalid span {
-    color: var(--theme-snackbar-warning)!important;
+    color: var(--theme-modal-warning)!important;
     font-weight: bold;
 }
 
@@ -71,7 +71,7 @@
 .tava-button-info {
     margin-left: sass.$space5;
     .icon-info {
-        color: var(--theme-snackbar-info);
+        color: var(--theme-modal-info);
         &:hover {
             cursor: pointer;
             opacity: 0.6;

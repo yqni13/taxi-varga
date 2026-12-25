@@ -133,7 +133,7 @@ $closeX-size: 20px;
         width: $closeX-size;
         height: $closeX-size;
         cursor: pointer;
-        color: var(--theme-snackbar-error);
+        color: var(--theme-modal-error);
         padding-left: 2.5px;
         &:hover {
             filter: brightness(2);
