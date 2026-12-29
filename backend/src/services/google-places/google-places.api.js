@@ -2,29 +2,24 @@ require('dotenv').config();
 const axios = require('axios');
 const Utils = require('../../utils/common.utils');
 const Secrets = require('../../utils/secrets.utils');
-const { AddressFilterOption } = require('../../utils/enums/addressfilter-option.enum');
 const { UnexpectedApiResponseException } = require('../../utils/exceptions/api.exception');
+const { ServiceRoute } = require('../../utils/enums/service-route.enum');
 
 class GooglePlacesAPI {
-    #env_GOOGLE_API_KEY;
-
-    constructor() {
-        this.#env_GOOGLE_API_KEY = Secrets.GOOGLE_API_KEY;
-    }
 
     _getAutocompleteRequestHeader() {
         return {
             'Content-Type': 'application/json',
             'X-Goog-FieldMask': 'suggestions.placePrediction',
-            'X-Goog-Api-Key': this.#env_GOOGLE_API_KEY
+            'X-Goog-Api-Key': Secrets.GOOGLE_API_KEY
         }
     }
 
     _getDetailsRequestHeader() {
         return {
             'Content-Type': 'application/json',
-            'X-Goog-FieldMask': 'id,addressComponents,formattedAddress,postalAddress',  
-            'X-Goog-Api-Key': this.#env_GOOGLE_API_KEY
+            'X-Goog-FieldMask': 'id,addressComponents,formattedAddress,postalAddress',
+            'X-Goog-Api-Key': Secrets.GOOGLE_API_KEY
         }
     }
 
@@ -60,6 +55,10 @@ class GooglePlacesAPI {
         return result;
     }
 
+    /**
+     * @param params address, language, sessionToken, filter
+     * @returns top results for current address input
+     */
     async requestPlaceAutocomplete(params) {
         const headers = this._getAutocompleteRequestHeader();
         const url = this._getAutocompleteRequestURL();
@@ -101,12 +100,26 @@ class GooglePlacesAPI {
                 throw new UnexpectedApiResponseException(err);
             })
 
+        result = this._getAutocompleteFilteredResults(result, params.serviceRoute);
+
         return result;
     }
 
-    _transformAutocompletePayload(result, params) {
-        if(params['filter'] === AddressFilterOption.GOLF) {
+    _transformAutocompletePayload(result, filter) {
+        if(filter === ServiceRoute.GOLF) {
             Object.assign(result, { "includedPrimaryTypes": ["golf_course", "sports_club", "hotel", "athletic_field"]});
+        }
+
+        return result;
+    }
+
+    _getAutocompleteFilteredResults(result, route) {
+        if (route === ServiceRoute.DESTINATION) {
+            const excludedIds = new Set([
+                'ChIJn_9uS6tVbEcRwSJWxl-gff4' // avoid city train station of VIA
+            ]);
+            const filtered = (result?.suggestions ?? []).filter((place) => !excludedIds.has(place?.placePrediction?.placeId));
+            return { suggestions: filtered };
         }
 
         return result;
