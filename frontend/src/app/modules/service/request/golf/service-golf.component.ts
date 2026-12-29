@@ -9,7 +9,6 @@ import * as CustomValidators from "../../../../common/helper/custom-validators";
 import { SelectInputComponent } from "../../../../common/components/form-components/select-input/select-input.component";
 import { PassengerOptions } from "../../../../shared/enums/passenger-options.enum";
 import { DistanceFormatPipe } from "../../../../common/pipes/distance-format.pipe";
-import { AddressFilterOptions } from "../../../../shared/enums/addressfilter-options.enum";
 import { DatetimeOption } from "../../../../shared/enums/datetime-options.enum";
 import { InvalidBHValidatorParams, StayTimeValidatorParams } from "../../../../shared/interfaces/custom-validators.interface";
 import { ExtraGolfAddresses } from "../../../../api/interfaces/address-helper.interface";
@@ -34,7 +33,6 @@ export class ServiceGolfComponent extends BaseServiceComponent implements OnInit
     protected readonly numOfExtraAddresses = signal(0);
     protected readonly isMultiDayTrip = signal(false);
 
-    protected AddressFilterOptionsEnum = AddressFilterOptions;
     protected PassengerOptionsEnum = PassengerOptions;
     protected dropoffTimeByLang$ = new Subject<string>();
     protected dropoffTimeByLangStatic = "";
@@ -324,7 +322,7 @@ export class ServiceGolfComponent extends BaseServiceComponent implements OnInit
 
             const start = this.datetimeService.getTodayStartingTimestamp(false, this.serviceForm.get('datetimeStart')?.value);
             const end = this.serviceForm.get('datetimeEnd')?.value;
-            let diff = this.datetimeService.getTimeDifferenceAsNumbers(start, end);
+            const diff = this.datetimeService.getTimeDifferenceAsNumbers(start, end);
             this.serviceForm.get('stayInDays')?.setValue(diff.startedDays);
 
             this.serviceForm.get('dropOffDATE')?.setValue(this.datetimeService.getDateFromTimestamp(
@@ -355,7 +353,7 @@ export class ServiceGolfComponent extends BaseServiceComponent implements OnInit
     }
 
     private configExtraAddresses() {
-        let addresses: ExtraGolfAddresses | null = { extra1: null, extra2: null, extra3: null };
+        const addresses: ExtraGolfAddresses | null = { extra1: null, extra2: null, extra3: null };
         let isEmpty = true;
         let numOfAddresses = 0;
 

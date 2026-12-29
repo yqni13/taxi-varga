@@ -1,10 +1,10 @@
 const Utils = require('../../utils/common.utils');
 const { UnexpectedException } = require("../../utils/exceptions/common.exception");
-const { ServiceOption } = require("../../utils/enums/service-option.enum");
 const { SortingOption } = require("../../utils/enums/sorting-option.enum");
 const { QuickRouteOption } = require("../../utils/enums/quickroute-option.enum");
 const { UnexpectedApiResponseException } = require('../../utils/exceptions/api.exception');
 const BaseDrivingModel = require('./base.driving.model');
+const { ServiceRoute } = require('../../utils/enums/service-route.enum');
 
 class DrivingQuickModel extends BaseDrivingModel {
     #googleRoutes;
@@ -50,7 +50,7 @@ class DrivingQuickModel extends BaseDrivingModel {
                 returnTarget: ''
             }
 
-            const response = await this.#googleRoutes.requestRouteMatrix(params, ServiceOption.QUICK);
+            const response = await this.#googleRoutes.requestRouteMatrix(params, ServiceRoute.QUICK);
             const routes = {
                 o2d: response.find(obj => {return obj.originIndex === 1 && obj.destinationIndex === 0}),
                 d2o: response.find(obj => {return obj.originIndex === 2 && obj.destinationIndex === 1})

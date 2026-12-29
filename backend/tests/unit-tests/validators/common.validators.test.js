@@ -1,28 +1,13 @@
 const CustomValidators = require('../../../src/utils/customValidator.utils');
-const { AddressFilterOption } = require("../../../src/utils/enums/addressfilter-option.enum");
 const { LanguageOption } = require('../../../src/utils/enums/lang-option.enum');
-const { ServiceOption } = require('../../../src/utils/enums/service-option.enum');
+const { ServiceRoute } = require('../../../src/utils/enums/service-route.enum');
 
 describe('CustomValidator tests, priority: no model specification', () => {
 
     describe('Testing valid fn calls', () => {
 
-        test('fn: validateEnum, params: <enumObj> = AddressFilterOption', () => {
-            const mockParam_enumObj = AddressFilterOption;
-            const mockParam_enumName = 'addressFilter';
-            const expectResult = true;
-
-            Object.values(mockParam_enumObj).forEach((value) => {                
-                expect(CustomValidators.validateEnum(
-                    value,
-                    mockParam_enumObj,
-                    mockParam_enumName
-                )).toBe(expectResult);
-            })
-        })
-
-        test('fn: validateEnum, params: <enumObj> = ServiceOption', () => {
-            const mockParam_enumObj = ServiceOption;
+        test('fn: validateEnum, params: <enumObj> = ServiceRoute', () => {
+            const mockParam_enumObj = ServiceRoute;
             const mockParam_enumName = 'service';
             const expectResult = true;
 
@@ -54,8 +39,8 @@ describe('CustomValidator tests, priority: no model specification', () => {
 
         test('fn: validateEnum, params: invalid <value> by value', () => {
             const mockParam_value = 'invalid-value';
-            const mockParam_enumObj = AddressFilterOption;
-            const mockParam_enumName = 'addressFilter';
+            const mockParam_enumObj = ServiceRoute;
+            const mockParam_enumName = 'serviceRoute';
             const expectResult = `backend-invalid-entry#${mockParam_enumName}`;
 
             expect(() => {
@@ -68,9 +53,9 @@ describe('CustomValidator tests, priority: no model specification', () => {
         })
 
         test('fn: validateEnum, params: invalid <language> by key', () => {
-            const mockParam_value = { INVALID: AddressFilterOption.NOSPEC };
-            const mockParam_enumObj = AddressFilterOption;
-            const mockParam_enumName = 'addressFilter';
+            const mockParam_value = { INVALID: ServiceRoute.NOSPEC };
+            const mockParam_enumObj = ServiceRoute;
+            const mockParam_enumName = 'serviceRoute';
             const expectResult = `backend-invalid-entry#${mockParam_enumName}`;
             
             expect(() => {

@@ -1,6 +1,6 @@
 const { body } = require('express-validator');
 const CustomValidator = require('../../utils/customValidator.utils');
-const { ServiceOption } = require('../../utils/enums/service-option.enum');
+const { ServiceRoute } = require('../../utils/enums/service-route.enum');
 
 exports.authInitSessionSchema = [
     body('user')
@@ -16,5 +16,5 @@ exports.authInitSessionSchema = [
         .notEmpty()
         .withMessage('backend-require')
         .bail()
-        .custom((value) => CustomValidator.validateEnum(value, ServiceOption, 'service'))
+        .custom((route) => CustomValidator.validateEnum(route, ServiceRoute, 'serviceRoute'))
 ];

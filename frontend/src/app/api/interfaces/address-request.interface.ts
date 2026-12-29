@@ -1,9 +1,9 @@
-import { AddressFilterOptions } from "../../shared/enums/addressfilter-options.enum"
+import { ServiceRoute } from "../routes/service.route.enum"
 
 export interface AddressAutocompleteRequest {
     address: string,
     language: string,
-    filter: AddressFilterOptions
+    serviceRoute: ServiceRoute
     sessionToken: string
 }
 

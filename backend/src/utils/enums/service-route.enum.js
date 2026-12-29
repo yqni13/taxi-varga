@@ -1,4 +1,4 @@
-exports.ServiceOption = Object.freeze({
+exports.ServiceRoute = Object.freeze({
     AIRPORT: 'airport',
     DESTINATION: 'destination',
     FLATRATE: 'flatrate',

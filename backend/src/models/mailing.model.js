@@ -8,7 +8,7 @@ const {
 const { InvalidCredentialsException } = require('../utils/exceptions/auth.exception');
 const { decryptRSA, decryptAES } = require('../utils/crypto.utils');
 const Secrets = require('../utils/secrets.utils');
-const { ServiceOption } = require('../utils/enums/service-option.enum');
+const { ServiceRoute } = require('../utils/enums/service-route.enum');
 
 class MailingModel {
     async sendMail(params) {
@@ -167,13 +167,13 @@ class MailingModel {
 
         let msgOutput;
         switch(data.service) {
-            case(ServiceOption.FLATRATE): {
+            case(ServiceRoute.FLATRATE): {
                 const msgServiceFlatrate = `${data.dropOffDATE && data.pickupDATE !== data.dropOffDATE ? 'Datum der Ankunft: ' + data.dropOffDATE + '\n' : ''}Geschätzte Zeit der Ankunft: ${data.dropOffTIME} Uhr\nPauschalierte Mietdauer: ${data.tenancy} h\nGeschätzter Preis: ${data.price},00 EUR`;
 
                 msgOutput = `${msgStart}\n\n${msgCustomer}\n\n${msgServiceBasic}\n${msgServiceFlatrate}`;
                 break;
             }
-            case(ServiceOption.GOLF): {
+            case(ServiceRoute.GOLF): {
                 let extraAddresses = '';
                 Object.values(data.extraAddresses ?? {}).forEach((val, index) => {
                     if (val) {
@@ -209,13 +209,13 @@ class MailingModel {
 
         let msgOutput;
         switch(data.service) {
-            case(ServiceOption.FLATRATE): {
+            case(ServiceRoute.FLATRATE): {
                 const msgServiceFlatrate = `${data.dropOffDATE && data.pickupDATE !== data.dropOffDATE ? 'Date of dropoff: ' + data.dropOffDATE + '\n' : ''}Estimated time of dropoff: ${data.dropOffTIME ? data.dropOffTimeEN : ''}\nOverall tenancy: ${data.tenancy} h\nEstimated price: ${data.price},00 EUR`;
 
                 msgOutput = `${msgStart}\n\n${msgCustomer}\n\n${msgServiceBasic}\n${msgServiceFlatrate}`;
                 break;
             }
-            case(ServiceOption.GOLF): {
+            case(ServiceRoute.GOLF): {
                 let extraAddresses = '';
                 Object.values(data.extraAddresses ?? {}).forEach((val, index) => {
                     if (val) {
