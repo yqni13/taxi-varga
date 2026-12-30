@@ -1,5 +1,5 @@
 const CustomValidators = require('../../../src/utils/customValidator.utils');
-const { ServiceOption } = require('../../../src/utils/enums/service-option.enum');
+const { ServiceRoute } = require('../../../src/utils/enums/service-route.enum');
 const MockData_places = require('../../mock-data/places.mock.json');
 
 describe('CustomValidator tests, priority: DRIVING', () => {
@@ -60,11 +60,11 @@ describe('CustomValidator tests, priority: DRIVING', () => {
         test('fn: validateTravelTimeRelevance', () => {
             const mockParam_compareTime = 180;
             const mockParam_travelTime = 60;
-            const mockParam_serviceOption = ServiceOption.FLATRATE;
+            const mockParam_serviceRoute = ServiceRoute.FLATRATE;
             const testFn = CustomValidators.validateTravelTimeRelevance(
                 mockParam_compareTime,
                 mockParam_travelTime,
-                mockParam_serviceOption
+                mockParam_serviceRoute
             )
             const expectResult = true;
 
@@ -157,32 +157,32 @@ describe('CustomValidator tests, priority: DRIVING', () => {
             }).toThrow(expectResult);
         })
 
-        test('fn: validateTravelTimeRelevance, params: <serviceOption> = Golf', () => {
+        test('fn: validateTravelTimeRelevance, params: <ServiceRoute> = Golf', () => {
             const mockParam_compareTime = 180;
             const mockParam_travelTime = 200;
-            const mockParam_serviceOption = ServiceOption.GOLF;
+            const mockParam_serviceRoute = ServiceRoute.GOLF;
             const expectResult = 'backend-invalid-relevance-stay';
 
             expect(() => {
                 CustomValidators.validateTravelTimeRelevance(
                     mockParam_compareTime,
                     mockParam_travelTime,
-                    mockParam_serviceOption
+                    mockParam_serviceRoute
                 )
             }).toThrow(expectResult);
         })
 
-        test('fn: validateTravelTimeRelevance, params: <serviceOption> != Golf', () => {
+        test('fn: validateTravelTimeRelevance, params: <ServiceRoute> != Golf', () => {
             const mockParam_compareTime = 180;
             const mockParam_travelTime = 200;
-            const mockParam_serviceOption = ServiceOption.DESTINATION;
+            const mockParam_serviceRoute = ServiceRoute.DESTINATION;
             const expectResult = 'backend-invalid-relevance-travel';
 
             expect(() => {
                 CustomValidators.validateTravelTimeRelevance(
                     mockParam_compareTime,
                     mockParam_travelTime,
-                    mockParam_serviceOption
+                    mockParam_serviceRoute
                 )
             }).toThrow(expectResult);
         })

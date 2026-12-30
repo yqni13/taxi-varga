@@ -143,8 +143,8 @@ describe('Integration test, priority: Address workflow', () => {
                 expect(mockResponse.body.headers.data).toContainEqual(mockError);
             })
 
-            test('Params: <filter>, validator: notEmpty by undefined', async () => {
-                const invalidParam = 'filter';
+            test('Params: <serviceRoute>, validator: notEmpty by undefined', async () => {
+                const invalidParam = 'serviceRoute';
                 const mockParam_params = structuredClone(MockData_common['autocomplete']['non-specific_entry0']['params']);
                 delete mockParam_params[`${invalidParam}`];
 

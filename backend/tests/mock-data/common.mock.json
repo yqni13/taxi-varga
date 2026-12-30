@@ -6,7 +6,7 @@
                     "address": "ren",
                     "language": "de",
                     "sessionToken": "1e32745a-d043-4123-8667-e48459aae6e7",
-                    "filter": "non-specific"
+                    "serviceRoute": "destination"
                 },
                 "result": {
                     "placeData": {
@@ -189,7 +189,8 @@
                 "params": {
                     "placeId": "EhxSZW5uZ2Fzc2UsIFdpZW4sIMOWc3RlcnJlaWNoIi4qLAoUChIJPz34zqIHbUcR_bGGaOHe_dYSFAoSCZ_KNlGeB21HEUZbolGK5cL9",
                     "language": "de",
-                    "sessionToken": "1"
+                    "sessionToken": "1",
+                    "serviceRoute": "destination"
                 },
                 "result": {
                     "placeData": {

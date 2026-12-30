@@ -3,8 +3,8 @@ const axios = require('axios');
 const Utilities = require('../../utils/common.utils');
 const Secrets = require('../../utils/secrets.utils');
 const GeoLocation_ViennaBorder_data = require('./vienna-border.locations.json');
-const { ServiceOption } = require('../../utils/enums/service-option.enum');
 const { UnexpectedApiResponseException } = require('../../utils/exceptions/api.exception');
+const { ServiceRoute } = require('../../utils/enums/service-route.enum');
 
 class GoogleRoutesAPI {
     #env_GOOGLE_API_KEY;
@@ -59,7 +59,7 @@ class GoogleRoutesAPI {
     async requestRouteMatrix(params, service) {
         const origin = params['originDetails']['placeId'];
         const destination = params['destinationDetails']['placeId'];
-        const golfcourse = service === ServiceOption.GOLF ? params['golfcourseDetails']['placeId'] : '';
+        const golfcourse = service === ServiceRoute.GOLF ? params['golfcourseDetails']['placeId'] : '';
 
         const headers = this.getRoutesHeader()
         const url = this.getRoutesURL();
@@ -78,24 +78,24 @@ class GoogleRoutesAPI {
                 },
                 {
                     "waypoint": {
-                        "placeId": service === ServiceOption.GOLF ? golfcourse : destination
+                        "placeId": service === ServiceRoute.GOLF ? golfcourse : destination
                     }
                 },
                 {
                     "waypoint": {
-                        "placeId": destination // only for ServiceOption.GOLF
+                        "placeId": destination // only for ServiceRoute.GOLF
                     }
                 }
             ],
             "destinations": [
                 {
                     "waypoint": {
-                        "placeId": service === ServiceOption.GOLF ? golfcourse : destination
+                        "placeId": service === ServiceRoute.GOLF ? golfcourse : destination
                     }
                 },
                 {
                     "waypoint": {
-                        "placeId": service === ServiceOption.GOLF ? destination : origin
+                        "placeId": service === ServiceRoute.GOLF ? destination : origin
                     }
                 },
                 {
