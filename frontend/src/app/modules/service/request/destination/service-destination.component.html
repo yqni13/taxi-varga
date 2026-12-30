@@ -19,6 +19,7 @@
 							[formControl]="serviceForm.get('originAddress') | controlCast"
 							[hasAutoFocus]="!modal.isActive()"
 							[fieldName]="'modules.service.content.form.offer.origin' | translate"
+							[serviceRoute]="service"
 							(byPlaceSelection)="getAddressDetails($event, addressOptions.ORIGIN)"
 						></tava-addressinput>
 					</div>
@@ -30,6 +31,7 @@
 							[placeholder]="('modules.service.content.destination.labels.placeholder' | translate)"
 							[formControl]="serviceForm.get('destinationAddress') | controlCast"
 							[fieldName]="'modules.service.content.form.offer.destination' | translate"
+							[serviceRoute]="service"
 							(byPlaceSelection)="getAddressDetails($event, addressOptions.DESTINATION)"
 						></tava-addressinput>
 					</div>

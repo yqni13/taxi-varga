@@ -1,5 +1,5 @@
 const Utils = require('../../utils/common.utils');
-const { ServiceOption } = require('../../utils/enums/service-option.enum');
+const { ServiceRoute } = require('../../utils/enums/service-route.enum');
 const { UnexpectedException } = require("../../utils/exceptions/common.exception");
 const CustomValidator = require('../../utils/customValidator.utils');
 const { UnexpectedApiResponseException } = require('../../utils/exceptions/api.exception');
@@ -33,7 +33,7 @@ class DrivingFlatrateModel extends BaseDrivingModel {
             let totalCost = 0;
 
             // GET ROUTE DATA
-            const response = await this.#googleRoutes.requestRouteMatrix(params, ServiceOption.FLATRATE);
+            const response = await this.#googleRoutes.requestRouteMatrix(params, ServiceRoute.FLATRATE);
             const routes = {
                 h2o: response.find(obj => {return obj.originIndex === 0 && obj.destinationIndex === 1}),
                 o2d: response.find(obj => {return obj.originIndex === 1 && obj.destinationIndex === 0}),
@@ -44,7 +44,7 @@ class DrivingFlatrateModel extends BaseDrivingModel {
             CustomValidator.validateTravelTimeRelevance(
                 Number(params['tenancy']),
                 routes.o2d.duration,
-                ServiceOption.FLATRATE
+                ServiceRoute.FLATRATE
             );
 
             const tenancyObj = this._calcTenancyValues(Number(params['tenancy']));
