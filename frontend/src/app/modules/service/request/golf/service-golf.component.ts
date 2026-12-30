@@ -34,6 +34,7 @@ export class ServiceGolfComponent extends BaseServiceComponent implements OnInit
     protected readonly isMultiDayTrip = signal(false);
 
     protected PassengerOptionsEnum = PassengerOptions;
+    protected readonly ServiceRoute = ServiceRoute;
     protected dropoffTimeByLang$ = new Subject<string>();
     protected dropoffTimeByLangStatic = "";
     protected minStayStamp$ = new ReplaySubject<string>();

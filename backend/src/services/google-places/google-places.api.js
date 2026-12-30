@@ -56,16 +56,16 @@ class GooglePlacesAPI {
     }
 
     /**
-     * @param params address, language, sessionToken, filter
+     * @param {params}: address, language, sessionToken, serviceRoute
      * @returns top results for current address input
      */
     async requestPlaceAutocomplete(params) {
         const headers = this._getAutocompleteRequestHeader();
         const url = this._getAutocompleteRequestURL();
 
-        const searchText = Utils.formatRequestStringNoPlus(params['address']);
-        const lang = params['language'];
-        const token = params['sessionToken'];
+        const searchText = Utils.formatRequestStringNoPlus(params.address);
+        const lang = params.language;
+        const token = params.sessionToken;
 
         // Vienna as central search factor.
         const centerLatitude = 48.208775;
@@ -86,7 +86,7 @@ class GooglePlacesAPI {
             "input": searchText
         };
 
-        payload = this._transformAutocompletePayload(payload, params);
+        payload = this._transformAutocompletePayload(payload, params.serviceRoute);
 
         let result;
         await axios.post(url, payload, { headers })
@@ -105,8 +105,8 @@ class GooglePlacesAPI {
         return result;
     }
 
-    _transformAutocompletePayload(result, filter) {
-        if(filter === ServiceRoute.GOLF) {
+    _transformAutocompletePayload(result, route) {
+        if(route === ServiceRoute.GOLF_SPEC) {
             Object.assign(result, { "includedPrimaryTypes": ["golf_course", "sports_club", "hotel", "athletic_field"]});
         }
 
@@ -120,6 +120,13 @@ class GooglePlacesAPI {
             ]);
             const filtered = (result?.suggestions ?? []).filter((place) => !excludedIds.has(place?.placePrediction?.placeId));
             return { suggestions: filtered };
+        } else if (route === ServiceRoute.QUICK) {
+            const excludedIds = new Set([
+                'ChIJn_9uS6tVbEcRwSJWxl-gff4' // avoid city train station of VIA
+            ]);
+            const filtered = (result?.suggestions ?? []).filter((place) => !excludedIds.has(place?.placePrediction?.placeId));
+            return { suggestions: filtered };
+
         }
 
         return result;

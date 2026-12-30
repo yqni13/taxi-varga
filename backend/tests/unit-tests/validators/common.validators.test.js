@@ -8,7 +8,7 @@ describe('CustomValidator tests, priority: no model specification', () => {
 
         test('fn: validateEnum, params: <enumObj> = ServiceRoute', () => {
             const mockParam_enumObj = ServiceRoute;
-            const mockParam_enumName = 'service';
+            const mockParam_enumName = 'serviceRoute';
             const expectResult = true;
 
             Object.values(mockParam_enumObj).forEach((value) => {                
@@ -53,7 +53,7 @@ describe('CustomValidator tests, priority: no model specification', () => {
         })
 
         test('fn: validateEnum, params: invalid <language> by key', () => {
-            const mockParam_value = { INVALID: ServiceRoute.NOSPEC };
+            const mockParam_value = { INVALID: ServiceRoute.GOLF_SPEC };
             const mockParam_enumObj = ServiceRoute;
             const mockParam_enumName = 'serviceRoute';
             const expectResult = `backend-invalid-entry#${mockParam_enumName}`;
