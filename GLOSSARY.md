@@ -34,7 +34,7 @@ Basic description: `<base>.<subsuffix?>.<suffix>.<ending>` [specific always sing
 | Services          | `[base].service.[ending]`            | crypto.service.ts               |
 | Helper            | `[base].helper.[ending]`             | common.helper.ts                |
 | Guards            | `[base].guard.[ending]`              | auth.guard.ts                   |
-| Enums             | `[base].enum.[ending]`               | snackbar-options.enum.ts        |
+| Enums             | `[base].enum.[ending]`               | modal-options.enum.ts           |
 | Pipes             | `[base].pipe.[ending]`               | distance-format.pipe.ts         |
 | Integration-Tests | `[base].integration.test.js`         | mailing.integration.test.js     |
 | Unit-Tests        | `[base].[suffix].test.js`            | address.validators.test.s       |

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { inject, Injectable } from "@angular/core";
 import { MailingMessage, MailingRequest } from "../interfaces/mailing-request.interface";
 import { DateTimeService } from "../../shared/services/datetime.service";
@@ -6,7 +7,7 @@ import { CryptoService } from "../../shared/services/crypto.service";
 import { environment } from "../../../environments/environment";
 import { ServiceRoute } from "../routes/service.route.enum";
 import { AirportOptions } from "../../shared/enums/airport-options.enum";
-import { LanguageOptions } from "../../shared/enums/language-options.enum";
+import { LanguageOption } from "../../shared/enums/language-options.enum";
 import { catchError, throwError } from "rxjs";
 import { default as baseEN } from "../../../../public/assets/i18n/en.json";
 import { default as baseDE } from "../../../../public/assets/i18n/de.json";
@@ -72,9 +73,9 @@ export class MailAPIService extends AbstractApiServiceClass {
             serviceTranslateEN: this.customTranslate.getTranslationFromSource(`shared.enum.service.${data.service}`, baseEN),
             genderTranslateDE: this.customTranslate.getTranslationFromSource(`shared.enum.gender.${data.gender}`, baseDE),
             genderTranslateEN: this.customTranslate.getTranslationFromSource(`shared.enum.gender.${data.gender}`, baseEN),
-            pickupTimeEN: this.datetimeService.getTimeFromLanguage(data.pickupTIME, LanguageOptions.EN),
-            dropOffTimeEN: data.dropOffTIME 
-                ? this.datetimeService.getTimeFromLanguage(data.dropOffTIME, LanguageOptions.EN) 
+            pickupTimeEN: this.datetimeService.getTimeFromLanguage(data.pickupTIME, LanguageOption.EN),
+            dropOffTimeEN: data.dropOffTIME
+                ? this.datetimeService.getTimeFromLanguage(data.dropOffTIME, LanguageOption.EN)
                 : '',
             hasLatency: data.latency ? this.datetimeService.getTimeInTotalMinutes(data.latency) > 0 : false
         }

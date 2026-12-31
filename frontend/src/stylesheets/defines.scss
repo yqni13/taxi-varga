@@ -8,8 +8,8 @@
 }
 
 [data-nav='desktopMode'] {
-    --size-nav-height: 125px;
-    --size-footer-height: 300px;
+    --size-nav-height: 100px;
+    --size-footer-height: 250px;
 }
 
 /* THEME OPTION DEFINITIONS */
@@ -17,17 +17,18 @@
     --theme-body-bg: #{sass.$color-ice-white};
     --theme-body-text: #{sass.$color-text-black};
     --theme-nav-text: #{sass.$color-grey-dark};
+    --theme-low-opacity-shadow: #{sass.$low-opacity-lightmode-grey};
+    --theme-common-background: #{sass.$color-light-common-bg};
     --theme-palette-background: #{sass.$color-light-background};
     --theme-palette-highlight: #{sass.$color-light-highlight};
     --theme-palette-contrast: #{sass.$color-light-contrast};
     --theme-palette-secondary: #{sass.$color-light-secondary};
     --theme-palette-tertiary: #{sass.$color-light-tertiary};
-    --theme-snackbar-error: #{sass.$color-lightmode-error};
-    --theme-snackbar-info: #{sass.$color-lightmode-info};
-    --theme-snackbar-success: #{sass.$color-lightmode-success};
-    --theme-snackbar-warning: #{sass.$color-lightmode-warning};
+    --theme-modal-error: #{sass.$color-lightmode-error};
+    --theme-modal-info: #{sass.$color-lightmode-info};
+    --theme-modal-success: #{sass.$color-lightmode-success};
+    --theme-modal-warning: #{sass.$color-lightmode-warning};
     --theme-hint-grey: #{sass.$color-grey-lightmode};
-    --theme-button-bg: #{sass.$color-light-highlight};
     --theme-button-plus: #{sass.$color-logo-green};
     --theme-button-minus: #{sass.$color-valid-red};
     --theme-form-bg: #{sass.$color-grey-dark};
@@ -35,8 +36,12 @@
     --theme-box-shadow-in: #{sass.$color-in-light};
     --theme-box-shadow-out: #{sass.$color-out-light};
     --theme-shadow-with-opacity: #{sass.$color-text-black-opacity};
+    --theme-low-opacity-green: #{sass.$low-opacity-dark-green};
+    --theme-mid-opacity-green: #{sass.$mid-opacity-dark-green};
+    --theme-high-opacity-green: #{sass.$high-opacity-dark-green};
+    --theme-neumorphism-top: #{sass.$color-out-light};
+    --theme-neumorphism-bottom: #{sass.$color-neumorphism-white};
     --filter-brightness: 1;
-    --divider-opacity: 0.8;
     --warning-opacity: 0.7;
     --warning-shadow: none;
     --privacy-list-bg: #{sass.$color-light-green};
@@ -48,17 +53,18 @@
     --theme-body-bg: #{sass.$color-grey-dark};
     --theme-body-text: #{sass.$color-ice-white};
     --theme-nav-text: #{sass.$color-ice-white};
+    --theme-low-opacity-shadow: #{sass.$low-opacity-darkmode-shadow};
+    --theme-common-background: #{sass.$color-dark-common-bg};
     --theme-palette-background: #{sass.$color-dark-background};
     --theme-palette-highlight: #{sass.$color-dark-highlight};
     --theme-palette-contrast: #{sass.$color-dark-contrast};
     --theme-palette-secondary: #{sass.$color-dark-secondary};
     --theme-palette-tertiary: #{sass.$color-dark-tertiary};
-    --theme-snackbar-error: #{sass.$color-darkmode-error};
-    --theme-snackbar-info: #{sass.$color-darkmode-info};
-    --theme-snackbar-success: #{sass.$color-darkmode-success};
-    --theme-snackbar-warning: #{sass.$color-darkmode-warning};
+    --theme-modal-error: #{sass.$color-darkmode-error};
+    --theme-modal-info: #{sass.$color-darkmode-info};
+    --theme-modal-success: #{sass.$color-darkmode-success};
+    --theme-modal-warning: #{sass.$color-darkmode-warning};
     --theme-hint-grey: #{sass.$color-grey-label};
-    --theme-button-bg: #{sass.$color-dark-highlight};
     --theme-button-plus: #{sass.$color-logo-green};
     --theme-button-minus: #{sass.$color-valid-red};
     --theme-form-bg: none;
@@ -66,8 +72,12 @@
     --theme-box-shadow-in: #{sass.$color-in-dark};
     --theme-box-shadow-out: #{sass.$color-out-dark};
     --theme-shadow-with-opacity: #{sass.$color-grey-opacity};
+    --theme-low-opacity-green: #{sass.$low-opacity-light-green};
+    --theme-mid-opacity-green: #{sass.$mid-opacity-light-green};
+    --theme-high-opacity-green: #{sass.$high-opacity-light-green};
+    --theme-neumorphism-top: #{sass.$color-neumorphism-grey};
+    --theme-neumorphism-bottom: #{sass.$color-forbidden-dark};
     --filter-brightness: 0.4;
-    --divider-opacity: 0.1;
     --warning-opacity: 0.6;
     --warning-shadow: #{sass.$color-text-black};
     --privacy-list-bg: none;

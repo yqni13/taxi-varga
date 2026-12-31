@@ -1,7 +1,7 @@
 const { body } = require('express-validator');
 const CustomValidator = require('../../utils/customValidator.utils');
-const { AddressFilterOption } = require('../../utils/enums/addressfilter-option.enum');
 const { LanguageOption } = require('../../utils/enums/lang-option.enum');
+const { ServiceRoute } = require('../../utils/enums/service-route.enum');
 
 exports.autocompleteSchema = [
     body('address')
@@ -18,12 +18,12 @@ exports.autocompleteSchema = [
         .trim()
         .notEmpty()
         .withMessage('backend-required'),
-    body('filter')
+    body('serviceRoute')
         .trim()
         .notEmpty()
         .withMessage('backend-required')
         .bail()
-        .custom((filter) => CustomValidator.validateEnum(filter, AddressFilterOption, 'addressFilter'))
+        .custom((route) => CustomValidator.validateEnum(route, ServiceRoute, 'serviceRoute'))
 ];
 
 exports.placeSchema = [

@@ -1,15 +1,15 @@
 <section class="tava-home">
-	@if (!isPreloading) {
-		<div class="tava-home-content" ngClass="{{selectedBg}}">
+	<div class="tava-home-content" [ngClass]="theme.themeClass()">
 
-			<!-- MAIN PART -->
-			<div class="tava-home-block home-main">
-				@if (activeBg['main']) {
-					<img [src]="activeBg['main']" alt="404-picture-not-found">
-				}
-				<div id="tava-home-main-header">
-					<h1 class="header-hero">{{'home.main.title' | translate}}</h1>
-				</div>
+		<!-- MAIN PART -->
+		<div class="tava-home-block home-main">
+			@if (activeBg()['main']) {
+				<img [src]="activeBg()['main']" alt="404-picture-not-found">
+			}
+			<div id="tava-home-main-header">
+				<h1 class="header-hero">{{'home.main.title' | translate}}</h1>
+			</div>
+			<div class="tava-home-main-text">
 				<div class="tava-home-main-h2-wrapper" id="tava-home-main-text2">
 					<h2>
 						{{'home.main.text2-1' | translate}}
@@ -28,22 +28,24 @@
 						{{'home.main.text3' | translate}}
 					</h2>
 				</div>
-				<div id="tava-home-main-button">
-					<button
-						class="tava-button-simple"
-						[attr.aria-disabled]="true"
-						(click)="navigateToService()"
-						(keydown.enter)="navigateToService()"
-					>
-						{{'home.main.button' | translate}}
-						<i class="icon-GoTo icon-base"></i>
-					</button>
-				</div>
 			</div>
+			<div id="tava-home-main-button">
+				<button
+					class="tava-button-simple"
+					[attr.aria-disabled]="true"
+					(click)="navigateToService()"
+					(keydown.enter)="navigateToService()"
+				>
+					{{'home.main.button' | translate}}
+					<i class="icon-GoTo icon-base"></i>
+				</button>
+			</div>
+		</div>
 
+		@defer (on viewport) {
 			<!-- SUB PART -->
 			<div class="tava-home-block home-sub">
-				<img src="{{activeBg['sub']}}" alt="404-picture-not-found">
+				<img src="{{activeBg()['sub']}}" alt="404-picture-not-found">
 				<div id="tava-home-sub-wrapper">
 					<div id="tava-home-sub-header">
 						<h2>{{'home.sub-title' | translate}}</h2>
@@ -57,7 +59,11 @@
 					}
 				</div>
 			</div>
+		} @placeholder {
+			<div>loading...</div>
+		}
 
+		@if (!this.isPreloading()) {
 			<!-- SERVICE PART -->
 			<div class="tava-home-block home-service">
 				<div id="tava-home-service-header">
@@ -93,6 +99,6 @@
 					}
 				</div>
 			</div>
-		</div>
-	}
+		}
+	</div>
 </section>

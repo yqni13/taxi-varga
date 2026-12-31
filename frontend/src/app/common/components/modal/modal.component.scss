@@ -1,7 +1,7 @@
 @use '../../../../stylesheets/utilities' as sass;
 
 
-.tava-snackbar-container {
+.tava-modal-container {
     width: fit-content;
     max-width: 400px;
     display: flex;
@@ -12,64 +12,64 @@
     border-radius: 2.5px;
 }
 
-.snackbar-error {
+.modal-error {
     span,
     i {
-        color: var(--theme-snackbar-error);
+        color: var(--theme-modal-error);
     }
 
-    .tava-snackbar-btn-wrapper {
+    .tava-modal-btn-wrapper button {
         border-color: sass.$color-border-error;
         &:hover {
-            border-color: var(--theme-snackbar-error);
+            border-color: var(--theme-modal-error);
         }
     }
 }
-.snackbar-info {
+.modal-info {
     span,
     i {
-        color: var(--theme-snackbar-info);
+        color: var(--theme-modal-info);
     }
 
-    .tava-snackbar-btn-wrapper {
+    .tava-modal-btn-wrapper button {
         border-color: sass.$color-border-info;
         &:hover {
-            border-color: var(--theme-snackbar-info);
+            border-color: var(--theme-modal-info);
         }
     }
 }
-.snackbar-success {
+.modal-success {
     span,
     i {
-        color: var(--theme-snackbar-success);
+        color: var(--theme-modal-success);
     }
 
-    .tava-snackbar-btn-wrapper {
+    .tava-modal-btn-wrapper button {
         border-color: sass.$color-border-success;
         &:hover {
-            border-color: var(--theme-snackbar-success);
+            border-color: var(--theme-modal-success);
         }
     }
 }
-.snackbar-warning {
+.modal-warning {
     span,
     i {
-        color: var(--theme-snackbar-warning);
+        color: var(--theme-modal-warning);
     }
 
-    .tava-snackbar-btn-wrapper {
+    .tava-modal-btn-wrapper button {
         border-color: sass.$color-border-warning;
         &:hover {
-            border-color: var(--theme-snackbar-warning);
+            border-color: var(--theme-modal-warning);
         }
     }
 }
 
-.tava-snackbar-content {
+.tava-modal-content {
     display: flex;
     flex-direction: column;
     
-    .tava-snackbar-title {
+    .tava-modal-title {
         display: flex;
         flex-direction: row;
         padding: 0 0 15px 0;
@@ -91,7 +91,7 @@
             text-transform: uppercase;
         }
     }
-    .tava-snackbar-text {        
+    .tava-modal-text {        
         color: sass.$color-ice-white;
         padding: 0 15px;
         margin-block: 0;
@@ -125,12 +125,15 @@
     padding: 15px 0;
 }
 
-.tava-snackbar-btn {
+.tava-modal-btn {
     display: flex;
     align-items: center;
     padding: 12px;
 
-    .tava-snackbar-btn-wrapper {
+    .tava-modal-btn-wrapper button {
+        margin: 0;
+        padding: 0;
+        background-color: transparent;
         display: flex;
         border-width: 1px;
         border-style: solid;
@@ -139,6 +142,11 @@
 
         i {
             margin: 3px;
+            @media screen and (width > sass.$device-tablet-landscape) {
+                &:active {
+                    transform: scale(0.85);
+                }
+            }
         }
     }
 

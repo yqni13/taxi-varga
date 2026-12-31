@@ -29,14 +29,11 @@ $currency-width: 40px;
 .tava-samples-table-wrapper {
     display: flex;
     margin-bottom: sass.$space50;
-    border-radius: sass.$space15;
-    border-width: 2px;
-    border-style: solid;
-    border-top-color: var(--theme-box-shadow-out);
-    border-left-color: var(--theme-box-shadow-out);
-    border-right-color: var(--theme-box-shadow-in);
-    border-bottom-color: var(--theme-box-shadow-in);
-    box-shadow: 6px 6px 16px var(--theme-shadow-with-opacity);
+    border-radius: 20px;
+    border: 2px outset var(--theme-low-opacity-shadow);
+    box-shadow:
+        5px 5px 12px var(--theme-neumorphism-bottom),
+        -1px -1px 12px var(--theme-neumorphism-top);
 }
 
 .tava-samples-table-header {

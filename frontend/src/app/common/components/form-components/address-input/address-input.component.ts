@@ -1,5 +1,7 @@
+/* eslint-disable @angular-eslint/prefer-on-push-component-change-detection */
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { CommonModule } from "@angular/common";
-import { AfterViewInit, Component, ElementRef, EventEmitter, forwardRef, Input, OnDestroy, OnInit, ChangeDetectionStrategy, inject, viewChild, viewChildren, output } from "@angular/core";
+import { AfterViewInit, Component, ElementRef, EventEmitter, forwardRef, Input, OnDestroy, OnInit, ChangeDetectionStrategy, inject, viewChild, viewChildren, output, input } from "@angular/core";
 import { FormControl, NG_VALUE_ACCESSOR, ReactiveFormsModule } from "@angular/forms";
 import { ValidationInputComponent } from "../validation-input/validation-input.component";
 import { AbstractInputComponent } from "../abstract-input.component";
@@ -9,7 +11,7 @@ import { AddressAPIService } from "../../../../api/services/address.api.service"
 import { v4 as uuidv4 } from 'uuid';
 import { AddressAutocompleteResponse, AddressDetailsResponse } from "../../../../api/interfaces/address-response.interface";
 import * as CustomValidators from "../../../helper/custom-validators";
-import { AddressFilterOptions } from "../../../../shared/enums/addressfilter-options.enum";
+import { ServiceRoute } from "../../../../api/routes/service.route.enum";
 
 @Component({
     selector: 'tava-addressinput',
@@ -45,6 +47,8 @@ export class AddressInputComponent extends AbstractInputComponent implements OnI
     private readonly inputRef = viewChild<ElementRef<HTMLInputElement>>('inputRef');
     private readonly optionRefList = viewChildren<ElementRef<HTMLElement>>('optionRef');
 
+    readonly serviceRoute = input.required<ServiceRoute>();
+
     @Input() fieldName: string;
     @Input() placeholder: string;
     @Input() formControl: FormControl;
@@ -55,7 +59,6 @@ export class AddressInputComponent extends AbstractInputComponent implements OnI
     @Input() exceptions: string[];
     @Input() maxVal: number;
     @Input() isReadonly: boolean;
-    @Input() filterOption: AddressFilterOptions;
     @Input() set hasAutoFocus(value: boolean) {
         if(value) {
             this.focusOnInput();
@@ -88,7 +91,6 @@ export class AddressInputComponent extends AbstractInputComponent implements OnI
         this.exceptions = [];
         this.maxVal = 0;
         this.isReadonly = false;
-        this.filterOption = AddressFilterOptions.NOSPEC;
     }
 
     ngOnInit() {
@@ -126,7 +128,7 @@ export class AddressInputComponent extends AbstractInputComponent implements OnI
             const data = {
                 address: this.formControl?.value,
                 language: this.translate.currentLang,
-                filter: this.filterOption,
+                serviceRoute: this.serviceRoute(),
                 sessionToken: this.sessionToken
             }
             this.addressApiService.setDataAutocomplete(data);

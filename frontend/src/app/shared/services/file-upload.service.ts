@@ -1,7 +1,8 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { ElementRef, inject, Injectable } from "@angular/core";
 import { Subject } from "rxjs";
-import { SnackbarMessageService } from "./snackbar.service";
-import { SnackbarOption } from "../enums/snackbar-options.enum";
+import { ModalService } from "./modal.service";
+import { ModalOption } from "../enums/modal-options.enum";
 import { FileUploadValidations } from "../interfaces/file-upload.interface";
 
 @Injectable({
@@ -9,7 +10,7 @@ import { FileUploadValidations } from "../interfaces/file-upload.interface";
 })
 export class FileUploadService {
 
-    private readonly snackbar = inject(SnackbarMessageService);
+    private readonly modal = inject(ModalService);
 
     private maxSizeEachInBytes = 0;
     private maxNumber = 0;
@@ -79,7 +80,7 @@ export class FileUploadService {
         })
         if(checkedFiles.length !== uncheckedFiles.length) {
             // Modify allowedTypes-string to show ".pdf" instead "application/pdf" for easier readability.
-            let notificationVal: string = `${this.allowedTypes}`;
+            let notificationVal = `${this.allowedTypes}`;
             this.allowedTypesIndicators.forEach((indicator: string) => {
                 notificationVal = notificationVal.replaceAll(indicator, " .");
             })
@@ -105,11 +106,11 @@ export class FileUploadService {
     }
 
     private notifyInfo(titlePath: string, textPath: string) {
-        this.snackbar.notify({
+        this.modal.notify({
             title: titlePath,
             text: textPath,
             autoClose: false,
-            type: SnackbarOption.INFO
+            type: ModalOption.INFO
         })
     }
 }

@@ -1,4 +1,4 @@
-<section class="tava-service-golf" ngClass="{{selectedBg}}">
+<section class="tava-service-golf" ngClass="{{theme.themeClass()}}">
 	<header class="tava-service-header">
 		<h1>
 			{{'modules.service.content.golf.title' | translate}}
@@ -17,7 +17,8 @@
 						<tava-addressinput
 							[placeholder]="('modules.service.content.golf.labels.placeholder.street' | translate)"
 							[formControl]="serviceForm.get('originAddress') | controlCast"
-							[hasAutoFocus]="!snackbar.isActive"
+							[hasAutoFocus]="!modal.isActive()"
+							[serviceRoute]="service"
 							[fieldName]="'modules.service.content.form.offer.origin' | translate"
 							(byPlaceSelection)="getAddressDetails($event, addressOptions.ORIGIN); getOrigin4ReturnAddress()"
 						></tava-addressinput>
@@ -29,7 +30,7 @@
 						<tava-addressinput
 							[placeholder]="('modules.service.content.golf.labels.placeholder.golfcourse' | translate)"
 							[formControl]="serviceForm.get('golfcourseAddress') | controlCast"
-							[filterOption]="AddressFilterOptionsEnum.GOLF"
+							[serviceRoute]="ServiceRoute.GOLF_SPEC"
 							[fieldName]="'modules.service.content.form.offer.golfcourse' | translate"
 							(byPlaceSelection)="getAddressDetails($event, addressOptions.GOLFCOURSE)"
 						></tava-addressinput>
@@ -54,6 +55,7 @@
 								[placeholder]="'modules.service.content.golf.labels.placeholder.street' | translate"
 								[formControl]="serviceForm.get('destinationAddress') | controlCast"
 								[fieldName]="'modules.service.content.form.offer.destination' | translate"
+								[serviceRoute]="service"
 								(byPlaceSelection)="getAddressDetails($event, addressOptions.DESTINATION)"
 							></tava-addressinput>
 						</div>
@@ -79,6 +81,7 @@
 									[placeholder]="'modules.service.content.golf.labels.placeholder.street' | translate"
 									[formControl]="serviceForm.get('extraAddress' + ($index + 1)) | controlCast"
 									[fieldName]="'modules.service.content.form.offer.extra' | translate"
+									[serviceRoute]="service"
 									(byPlaceSelection)="getAddressDetails($event, getAddressOptionsKey('EXTRA', $index+1))"
 								></tava-addressinput>
 							</div>

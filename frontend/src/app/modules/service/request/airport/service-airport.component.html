@@ -1,4 +1,4 @@
-<section class="tava-service-airport" ngClass="{{selectedBg}}">
+<section class="tava-service-airport" ngClass="{{theme.themeClass()}}">
 	<header class="tava-service-header">
 		<h1>
 		{{'modules.service.content.airport.title' | translate}}
@@ -59,6 +59,7 @@
 								[formControl]="serviceForm.get('originAddress') | controlCast"
 								[fieldName]="'modules.service.content.form.offer.origin' | translate"
 								[exceptions]="['vie-schwechat']"
+								[serviceRoute]="service"
 								(byPlaceSelection)="getAddressDetails($event, addressOptions.ORIGIN)"
 							></tava-addressinput>
 						</div>
@@ -76,6 +77,7 @@
 								[formControl]="serviceForm.get('destinationAddress') | controlCast"
 								[fieldName]="'modules.service.content.form.offer.destination' | translate"
 								[exceptions]="['vie-schwechat']"
+								[serviceRoute]="service"
 								(byPlaceSelection)="getAddressDetails($event, addressOptions.DESTINATION)"
 							></tava-addressinput>
 						</div>

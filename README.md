@@ -1,5 +1,5 @@
 # yqni13 | $\texttt{\color{seagreen}{TAXI-VARGA}}$
-### $\textsf{\color{brown}{v3.2.12}}$
+### $\textsf{\color{brown}{v3.3.4}}$
 
 <br><br>
 
@@ -80,7 +80,7 @@ node server.js
 | 🖼️ Preload | Customized image/video preload |
 | 🔐 Encryption | Asymmetric/hybrid (RSA/AES) encrypted requests |
 | 📧 Email | Email service with node.js & nodemailer |
-| 🗯️ Notification | Customized snackbar + extended translation service |
+| 🗯️ Notification | Customized modal + extended translation service |
 | 🎨 Themes | Customized theme options (dark/light mode) |
 | 📱 Design | Responsive design 320px > width < 1800px supported via flexbox & media queries |
 
@@ -88,7 +88,7 @@ node server.js
 
 ### $\textsf{\color{teal}Customized form}$
 
-All services take input for calculating the offer based on addresses, timestamps and checkboxes/radio buttons, as well as customer data such as name, email, phone number and notes. For full control, custom form components in combination with custom validation are used. The example of figure 2 shows built-in required-validator as well as custom time-related validation to be highlighted via red warning symbol and regarding validation message. Data validated by the backend informs the user via a (custom) snackbar message of any invalid input.
+All services take input for calculating the offer based on addresses, timestamps and checkboxes/radio buttons, as well as customer data such as name, email, phone number and notes. For full control, custom form components in combination with custom validation are used. The example of figure 2 shows built-in required-validator as well as custom time-related validation to be highlighted via red warning symbol and regarding validation message. Data validated by the backend informs the user via a (custom) modal message of any invalid input.
 
 <div align="center">
     <img src="frontend/public/assets/docs/custom_forms_validation.jpg" alt="404 no picture found">
@@ -238,11 +238,8 @@ $ npm run lint
 ## 📈 $\textsf{\color{salmon}Updates}$
 [see changelog for all updates](CHANGELOG.md)
 
-$\textsf{[v3.2.9\ =>\ {\textbf{\color{brown}v3.2.12}]}}$ app
-- $\textsf{\color{orange}Patch:}$ Updated:
-  + header margins on all services
-  + translations and text-content on multiple pages
-  + missing stylings in light mode for paragraphs and checkboxes
+$\textsf{[v3.3.3\ =>\ {\textbf{\color{brown}v3.3.4}]}}$ app
+- $\textsf{\color{orange}Patch:}$ Updated monitoring meta data.
 
 <br>
 

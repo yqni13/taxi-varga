@@ -1,6 +1,6 @@
-export type DeviceOptions = 'mobile' | 'stationary';
+export type DeviceOption = 'mobile' | 'stationary';
 
-export const DeviceOptions = {
-    MOBILE: 'mobile' as DeviceOptions,
-    STATIONARY: 'stationary' as DeviceOptions
+export const DeviceOption = {
+    MOBILE: 'mobile' as DeviceOption,
+    STATIONARY: 'stationary' as DeviceOption
 }

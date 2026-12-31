@@ -1,6 +1,6 @@
-export type ThemeOptions = 'lightMode' | 'darkMode';
+export type ThemeOption = 'lightMode' | 'darkMode';
 
-export const ThemeOptions = {
-    lightMode: 'lightMode' as ThemeOptions,
-    darkMode: 'darkMode' as ThemeOptions
+export const ThemeOption = {
+    LIGHT: 'lightMode' as ThemeOption,
+    DARK: 'darkMode' as ThemeOption
 };

@@ -1,7 +1,8 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { TranslateLoader } from '@ngx-translate/core';
 import { HttpClient } from '@angular/common/http';
-import { forkJoin, Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { forkJoin, Observable, of } from 'rxjs';
+import { catchError, map } from 'rxjs/operators';
 import { inject } from '@angular/core';
 
 export class CustomTranslateLoader implements TranslateLoader {
@@ -21,13 +22,14 @@ export class CustomTranslateLoader implements TranslateLoader {
             `${this.prefix}validation-${language}.json`,
         ];
 
-        return forkJoin(paths.map(path => this.http.get(path))).pipe(
-            map(response => {
-            // combine all json files into single object
-                return response.reduce((acc, current) => {
-                    return { ...acc, ...current };
-                }, {});
-            })
+        return forkJoin(
+            paths.map(path =>
+                this.http.get<Record<string, any>>(path).pipe(
+                    catchError(() => of({}))
+                )
+            )
+        ).pipe(
+            map(response => Object.assign({}, ...response))
         );
     }
 }

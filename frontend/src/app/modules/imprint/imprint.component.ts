@@ -1,12 +1,12 @@
-import { Component, inject, OnDestroy, OnInit, ChangeDetectionStrategy } from "@angular/core";
+/* eslint-disable @angular-eslint/prefer-on-push-component-change-detection */
+import { Component, inject, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import { RouterModule } from "@angular/router";
-import { ObservationService } from "../../shared/services/observation.service";
 import { TranslateModule } from "@ngx-translate/core";
-import { Subscription, tap } from "rxjs";
-import { ThemeOptions } from "../../shared/enums/theme-options.enum";
 import { CommonModule } from "@angular/common";
 import { BaseRoute } from "../../api/routes/base.route.enum";
 import { AssetsPreloadService } from "../../shared/services/assets-preload.service";
+import { ThemeHandlerService } from "../../shared/services/theme-handler.service";
+import { default as metaData } from "../../../../package.json";
 
 @Component({
     selector: 'tava-imprint',
@@ -19,17 +19,16 @@ import { AssetsPreloadService } from "../../shared/services/assets-preload.servi
     styleUrl: './imprint.component.scss',
     changeDetection: ChangeDetectionStrategy.Eager,
 })
-export class ImprintComponent implements OnInit, OnDestroy {
+export class ImprintComponent implements OnInit {
 
+    protected readonly theme = inject(ThemeHandlerService);
     private readonly preload = inject(AssetsPreloadService);
-    private readonly observation = inject(ObservationService);
 
-    protected selectedBg = '';
     protected images: string[] = [];
     protected isPreloading = true;
     protected devData = {
         project: 'taxi-varga',
-        version: 'v3.2.12',
+        version: metaData.version,
         github: 'https://github.com/yqni13/taxi-varga/tree/production',
         portfolio: 'https://yqni13.com',
         contact: BaseRoute.SUPPORT
@@ -42,30 +41,10 @@ export class ImprintComponent implements OnInit, OnDestroy {
         phone: '+436644465466',
     };
 
-    private subscriptionThemeObservation$: Subscription = new Subscription();
-
     ngOnInit() {
-        this.subscriptionThemeObservation$ = this.observation.themeOption$.pipe(
-            tap((theme: ThemeOptions) => {
-                switch(theme) {
-                    case(ThemeOptions.lightMode): {
-                        this.selectedBg = 'bg-pattern-light';
-                        break;
-                    }
-                    case(ThemeOptions.darkMode):
-                    default: {
-                        this.selectedBg = 'bg-pattern-dark';
-                    }
-                }
-            })
-        ).subscribe();
         this.images = ['assets/docs/icons/yqni13-small.png'];
         this.preload.preloadAssets({images: this.images}).finally(() => {
             this.isPreloading = false;
-        })
-    }
-
-    ngOnDestroy() {
-        this.subscriptionThemeObservation$.unsubscribe();
+        });
     }
 }

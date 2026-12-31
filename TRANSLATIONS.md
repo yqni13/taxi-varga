@@ -7,19 +7,19 @@ A request is sent validating the attached files. One of the validation functions
 <br>
 
 The used characters `!` and `#` represent certain delimiters/triggers that are used to control our translation output later on. The interceptor catches the response, maps the data to the translation path and calls the notification service<br>
-[see snackbar.service.ts](./frontend/src/app/shared/services/snackbar.service.ts) to display the converted exception data.<br>
+[see modal.service.ts](./frontend/src/app/shared/services/modal.service.ts) to display the converted exception data.<br>
 Within this service the extended/customized translation service is called to return the correct translation value.<br>
-snackbar.title: `validation.backend.headers.InvalidFilesException`<br>
-snackbar.text: `validation.backend.data.support-invalid-max#files!5`
+modal.title: `validation.backend.headers.InvalidFilesException`<br>
+modal.text: `validation.backend.data.support-invalid-max#files!5`
 
 ```sh
-/* snackbar.service.ts */
+/* modal.service.ts */
 
-notify(snackbar: SnackbarMessage) {
+notify(modal: ModalMessage) {
     ...
-    snackbar.title = this.customTranslate.apply(snackbar.title);
-    if(snackbar.text) {
-        snackbar.text = this.customTranslate.apply(snackbar.text);
+    modal.title = this.customTranslate.apply(modal.title);
+    if(modal.text) {
+        modal.text = this.customTranslate.apply(modal.text);
     }
     ...
 }
@@ -27,8 +27,8 @@ notify(snackbar: SnackbarMessage) {
 
 <br>
 
-`apply(...)` checks for the fallback case, the simple translation by the `ngx-translate instant()` method or the extended translation with certain values to add. Everything within the customized translation logic needs at least the `#` trigger which simplifies the conditional return. In our example, the path from snackbar.title enters the else-if condition and translates in the common way.<br>
-The path from snackbar.text skips the conditional block and triggers the extended logic.<br>
+`apply(...)` checks for the fallback case, the simple translation by the `ngx-translate instant()` method or the extended translation with certain values to add. Everything within the customized translation logic needs at least the `#` trigger which simplifies the conditional return. In our example, the path from modal.title enters the else-if condition and translates in the common way.<br>
+The path from modal.text skips the conditional block and triggers the extended logic.<br>
 path: `validation.backend.data.support-invalid-max#files!5`
 
 ```sh

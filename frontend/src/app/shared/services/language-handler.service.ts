@@ -1,6 +1,7 @@
-import { Injectable, inject } from "@angular/core";
-import { LanguageOptions } from "../enums/language-options.enum";
+import { Injectable, computed, inject, signal } from "@angular/core";
+import { LanguageOption } from "../enums/language-options.enum";
 import { TranslateService } from "@ngx-translate/core";
+import { firstValueFrom, take } from "rxjs";
 
 @Injectable({
     providedIn: 'root'
@@ -10,40 +11,47 @@ export class LanguageHandlerService {
 
     private readonly translate = inject(TranslateService);
 
-    private isLocalStorageAvailable = typeof localStorage !== 'undefined';
+    private readonly isLocalStorageAvailable = typeof localStorage !== 'undefined';
+    private readonly isBrowser = typeof window !== 'undefined' && typeof document !== 'undefined';
+    private readonly alias = 'taxi-varga.at-language';
 
-    checkLanguageData(): LanguageOptions {
+    private language = signal<LanguageOption>(LanguageOption.DE);
+    readonly activeLanguage = computed(() => this.language());
+
+    async initLanguage(): Promise<void> {
+        const lang: LanguageOption = this.checkLanguage();
+        await this.setLanguage(lang);
+    }
+
+    checkLanguage(): LanguageOption {
         if(this.isLocalStorageAvailable) {
-            const language = localStorage.getItem('taxi-varga.at-language');
+            const language = localStorage.getItem(this.alias);
 
             if(!language) {
-                return LanguageOptions.DE;
+                return LanguageOption.DE;
             }
 
             switch(String(language)) {
                 case('en'):
-                return LanguageOptions.EN;
+                    return LanguageOption.EN;
                 case('de'):
                 default:
-                    return LanguageOptions.DE;
+                    return LanguageOption.DE;
             }
         }
         
-        return LanguageOptions.DE;
+        return LanguageOption.DE;
     }
 
-    setLanguageData(language: LanguageOptions) {
-        if(this.isLocalStorageAvailable) {
-            if(language) {
-                localStorage.setItem("taxi-varga.at-language", language);
-                this.translate.use(language);
-                // change lang in index.html to prevent unwanted google translation
-                document.querySelector('html')?.setAttribute('lang', language);
-                return;
-            }
+    async setLanguage(language: LanguageOption) {
+        const resolved = language ?? LanguageOption.DE;
+
+        if (this.isBrowser && this.isLocalStorageAvailable) {
+            localStorage.setItem(this.alias, resolved);
+            document.querySelector('html')?.setAttribute('lang', resolved);
         }
-        
-        document.querySelector('html')?.setAttribute('lang', 'de');
-        this.translate.use(LanguageOptions.DE);
+
+        this.language.set(resolved);
+        await firstValueFrom(this.translate.use(resolved).pipe(take(1)));
     }
 }

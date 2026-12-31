@@ -1,12 +1,6 @@
 import { Routes } from '@angular/router';
-import { HomeComponent } from './modules/home/home.component';
-import { AboutComponent } from './modules/about/about.component';
-import { ImprintComponent } from './modules/imprint/imprint.component';
-import { SamplesComponent } from './modules/samples/samples.component';
-import { PrivacyComponent } from './modules/privacy/privacy.component';
 import { BaseRoute } from './api/routes/base.route.enum';
-import { AssetsPreloadGuard } from './common/guards/assets-preload.guard';
-import { SupportComponent } from './modules/support/support.component';
+import { HomeComponent } from './modules/home/home.component';
 
 export const routes: Routes = [
     {
@@ -16,34 +10,17 @@ export const routes: Routes = [
     },
     {
         path: BaseRoute.HOME,
-        component: HomeComponent,
-        canActivate: [AssetsPreloadGuard],
+        component: HomeComponent, // Lazy load all components except "home" page.
         data: {
             title: BaseRoute.HOME,
             showInNavbar: true,
             showInFooter: false,
-            icon: 'icon-home icon-base',
-            preloadImages: [
-                '/assets/home/home-main-dark.webp',
-                '/assets/home/home-main-light.webp',
-                '/assets/home/home-sub-dark.webp',
-                '/assets/home/home-sub-light.webp',
-                '/assets/service/service-airport.webp',
-                '/assets/service/service-destination.webp',
-                '/assets/service/service-golf.webp',
-                '/assets/service/service-flatrate.webp',
-                '/assets/service/service-quick.webp',
-                '/assets/app-icons/icon_home.svg',
-                '/assets/app-icons/icon_about.svg',
-                '/assets/app-icons/icon_service.svg',
-                '/assets/app-icons/icon_samples.svg',
-                '/assets/app-icons/icon_warning.svg',
-            ]
+            icon: 'icon-home icon-base'
         }
     },
     {
         path: BaseRoute.ABOUT,
-        component: AboutComponent,
+        loadComponent: () => import('./modules/about/about.component').then(module => module.AboutComponent),
         data: {title: BaseRoute.ABOUT, showInNavbar: true, showInFooter: false, icon: 'icon-about icon-base'}
     },
     {
@@ -53,22 +30,22 @@ export const routes: Routes = [
     },
     {
         path: BaseRoute.IMPRINT,
-        component: ImprintComponent,
+        loadComponent: () => import('./modules/imprint/imprint.component').then(module => module.ImprintComponent),
         data: {title: BaseRoute.IMPRINT, showInNavbar: false, showInFooter: true, icon: 'icon-imprint'}
     },
     {
         path: BaseRoute.SAMPLES,
-        component: SamplesComponent,
+        loadComponent: () => import('./modules/samples/samples.component').then(module => module.SamplesComponent),
         data: {title: BaseRoute.SAMPLES, showInNavbar: true, showInFooter: false, icon: 'icon-samples icon-base'}
     },
     {
         path: BaseRoute.PRIVACY,
-        component: PrivacyComponent,
+        loadComponent: () => import('./modules/privacy/privacy.component').then(module => module.PrivacyComponent),
         data: {title: BaseRoute.PRIVACY, showInNavbar: false, showInFooter: true, icon: 'icon-privacy'}
     },
     {
         path: BaseRoute.SUPPORT,
-        component: SupportComponent,
+        loadComponent: () => import('./modules/support/support.component').then(module => module.SupportComponent),
         data: {title: BaseRoute.SUPPORT, showInNavbar: false, showInFooter: true, icon: 'icon-support'}
     },
     {

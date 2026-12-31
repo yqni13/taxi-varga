@@ -1,6 +1,8 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { inject, Injectable } from "@angular/core";
 import { Router } from "@angular/router";
 import { CustomRoute } from "../interfaces/custom-route.interface";
+import { SmoothScrollService } from "./smoothscroll.service";
 
 @Injectable({
     providedIn: 'root',
@@ -8,6 +10,7 @@ import { CustomRoute } from "../interfaces/custom-route.interface";
 export class NavigationService {
 
     private readonly router = inject(Router);
+    private readonly smoothScroll = inject(SmoothScrollService);
 
     private warning = 'UNAVAILABLE';
     private currentUrl = this.warning;
@@ -70,10 +73,7 @@ export class NavigationService {
 
     scrollToTop(anchor: HTMLElement, document: Document) {
         if(anchor && document.scrollingElement !== null) {
-            HTMLElement.prototype.scrollTo = () => {};
-            anchor.scrollTo(0,0);
-            // Need to kill the y-offset caused by navbar in mobile mode.
-            document.scrollingElement.scrollTop = 0;
+            this.smoothScroll.navigateGlobal(0);
         }
     }
 }

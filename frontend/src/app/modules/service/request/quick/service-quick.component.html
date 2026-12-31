@@ -1,4 +1,4 @@
-<section class="tava-service-quick" ngClass="{{selectedBg}}">
+<section class="tava-service-quick" ngClass="{{theme.themeClass()}}">
 	<header class="tava-service-header">
 		<h1>
 			{{'modules.service.content.quick.title' | translate}}
@@ -56,6 +56,7 @@
 								[placeholder]="('modules.service.content.destination.labels.placeholder' | translate)"
 								[formControl]="serviceForm.get('originAddress') | controlCast"
 								[fieldName]="'modules.service.content.form.offer.origin' | translate"
+								[serviceRoute]="service"
 								[isReadonly]="originByGPS"
 								(byPlaceSelection)="getAddressDetails($event, addressOptions.ORIGIN)"
 							></tava-addressinput>
@@ -69,6 +70,7 @@
 							[placeholder]="('modules.service.content.destination.labels.placeholder' | translate)"
 							[formControl]="serviceForm.get('destinationAddress') | controlCast"
 							[fieldName]="'modules.service.content.form.offer.destination' | translate"
+							[serviceRoute]="service"
 							(byPlaceSelection)="getAddressDetails($event, addressOptions.DESTINATION)"
 						></tava-addressinput>
 					</div>

@@ -1,8 +1,43 @@
 ## 📜 $\textsf{\color{salmon}{List\ of\ updates}}$
 
+### $\textsf{\color{skyblue}2026/12/31}$
+
+$\textsf{[v3.3.3\ =>\ {\textbf{\color{brown}v3.3.4}]}}$ app
+- $\textsf{\color{orange}Patch:}$ Updated monitoring meta data.
+
+<br>
+
+### $\textsf{\color{skyblue}2026/12/29}$
+
+$\textsf{[v3.3.2\ =>\ v3.3.3]}$ app
+- $\textsf{\color{orange}Patch:}$ Updated handling restricted place results (address input).
+
+<br>
+
+### $\textsf{\color{skyblue}2026/12/22}$
+
+$\textsf{[v3.2.16\ =>\ v3.3.2]}$ app
+- $\textsf{\color{teal}Addition:}$ Added smooth scrolling (lenis lib) and lock/unlock logic to freeze background on active modals.
+- $\textsf{\color{orange}Patch:}$ Updated:
+  + "samples" card-components shadow styling
+  + modal service + component signal-based logic
+
+  <br>
+
+### $\textsf{\color{skyblue}2026/12/14}$
+
+$\textsf{[v3.2.12\ =>\ v3.2.16]}$ app
+- $\textsf{\color{orange}Patch:}$ Updated:
+  + loading strategies for components & media (lazy loading all except necessities)
+  + services to handle theme/device/language and where to init
+  + styling for light mode (background + colors)
+  + responsive layout & "home" background load timing
+
+<br>
+
 ### $\textsf{\color{skyblue}2026/11/01}$
 
-$\textsf{[v3.2.9\ =>\ {\textbf{\color{brown}v3.2.12}]}}$ app
+$\textsf{[v3.2.9\ =>\ v3.2.12]}$ app
 - $\textsf{\color{orange}Patch:}$ Updated:
   + header margins on all services
   + translations and text-content on multiple pages
@@ -259,7 +294,7 @@ $\textsf{[v1.9.0\ =>\ v1.9.4]}$ app
 - $\textsf{\color{orange}Patch:}$ Updated:
   + custom translation service (including dynamic translation values).
   + mail translations + bugfixes (missing airport translation).
-  + simplified snackbar message service including centralized translations.
+  + simplified snackbar[deprecated, v3.3.2] (modal) message service including centralized translations.
   + validation translation data distributed across separate files. 
 
 <br>

@@ -1,4 +1,4 @@
-<section class="tava-service-destination" ngClass="{{selectedBg}}">
+<section class="tava-service-destination" ngClass="{{theme.themeClass()}}">
 	<header class="tava-service-header">
 		<h1>
 			{{'modules.service.content.destination.title' | translate}}
@@ -17,8 +17,9 @@
 						<tava-addressinput
 							[placeholder]="('modules.service.content.destination.labels.placeholder' | translate)"
 							[formControl]="serviceForm.get('originAddress') | controlCast"
-							[hasAutoFocus]="!snackbar.isActive"
+							[hasAutoFocus]="!modal.isActive()"
 							[fieldName]="'modules.service.content.form.offer.origin' | translate"
+							[serviceRoute]="service"
 							(byPlaceSelection)="getAddressDetails($event, addressOptions.ORIGIN)"
 						></tava-addressinput>
 					</div>
@@ -30,6 +31,7 @@
 							[placeholder]="('modules.service.content.destination.labels.placeholder' | translate)"
 							[formControl]="serviceForm.get('destinationAddress') | controlCast"
 							[fieldName]="'modules.service.content.form.offer.destination' | translate"
+							[serviceRoute]="service"
 							(byPlaceSelection)="getAddressDetails($event, addressOptions.DESTINATION)"
 						></tava-addressinput>
 					</div>

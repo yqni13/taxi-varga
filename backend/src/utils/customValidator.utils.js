@@ -3,7 +3,7 @@ const { decryptRSA } = require('../utils/crypto.utils');
 const { InvalidPropertiesException } = require('../utils/exceptions/validation.exception');
 const Secrets = require('./secrets.utils');
 const { ErrorCodes } = require('./errorCodes.utils');
-const { ServiceOption } = require('./enums/service-option.enum');
+const { ServiceRoute } = require('./enums/service-route.enum');
 
 exports.validateEnum = (value, enumObj, enumName) => {
     const enumValues = Object.values(enumObj);
@@ -86,19 +86,19 @@ exports.validateEncryptedSender = (encryptedSender) => {
     return true;
 }
 
-exports.validateTravelTimeRelevance = (compareTime, travelTime, serviceOption) => {
+exports.validateTravelTimeRelevance = (compareTime, travelTime, serviceRoute) => {
     try {
         if(compareTime < travelTime) {
             throw new Error();
         }
 
-        if(serviceOption === ServiceOption.GOLF) {
+        if(serviceRoute === ServiceRoute.GOLF) {
             return compareTime - travelTime
         }
 
         return true;
     } catch(err) {
-        const msg = serviceOption === ServiceOption.GOLF
+        const msg = serviceRoute === ServiceRoute.GOLF
             ? 'backend-invalid-relevance-stay'
             : 'backend-invalid-relevance-travel';
         const flag = ErrorCodes.InvalidPropertiesException;
