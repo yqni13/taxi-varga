@@ -1,5 +1,5 @@
 # yqni13 | $\texttt{\color{seagreen}{TAXI-VARGA}}$
-### $\textsf{\color{brown}{v3.3.2}}$
+### $\textsf{\color{brown}{v3.3.4}}$
 
 <br><br>
 
@@ -238,11 +238,8 @@ $ npm run lint
 ## 📈 $\textsf{\color{salmon}Updates}$
 [see changelog for all updates](CHANGELOG.md)
 
-$\textsf{[v3.2.16\ =>\ {\textbf{\color{brown}v3.3.2}]}}$ app
-- $\textsf{\color{teal}Addition:}$ Added smooth scrolling (lenis lib) and lock/unlock logic to freeze background on active modals.
-- $\textsf{\color{orange}Patch:}$ Updated:
-  + "samples" card-components shadow styling
-  + modal service + component signal-based logic
+$\textsf{[v3.3.3\ =>\ {\textbf{\color{brown}v3.3.4}]}}$ app
+- $\textsf{\color{orange}Patch:}$ Updated monitoring meta data.
 
 <br>
 

@@ -63,7 +63,7 @@ export abstract class BaseServiceComponent implements OnInit, AfterViewInit, OnD
     protected loadOrderResponse = false;
     protected serviceForm: FormGroup = new FormGroup({});
     protected metaForm: FormGroup = new FormGroup({});
-    protected service!: ServiceRoute;
+    service!: ServiceRoute;
     protected subscriptionHttpObservationDriving$: Subscription = new Subscription();
     protected modalTextMail?: string;
     protected modalTextPhone?: string;

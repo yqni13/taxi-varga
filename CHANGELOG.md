@@ -1,8 +1,22 @@
 ## 📜 $\textsf{\color{salmon}{List\ of\ updates}}$
 
+### $\textsf{\color{skyblue}2026/12/31}$
+
+$\textsf{[v3.3.3\ =>\ {\textbf{\color{brown}v3.3.4}]}}$ app
+- $\textsf{\color{orange}Patch:}$ Updated monitoring meta data.
+
+<br>
+
+### $\textsf{\color{skyblue}2026/12/29}$
+
+$\textsf{[v3.3.2\ =>\ v3.3.3]}$ app
+- $\textsf{\color{orange}Patch:}$ Updated handling restricted place results (address input).
+
+<br>
+
 ### $\textsf{\color{skyblue}2026/12/22}$
 
-$\textsf{[v3.2.16\ =>\ {\textbf{\color{brown}v3.3.2}]}}$ app
+$\textsf{[v3.2.16\ =>\ v3.3.2]}$ app
 - $\textsf{\color{teal}Addition:}$ Added smooth scrolling (lenis lib) and lock/unlock logic to freeze background on active modals.
 - $\textsf{\color{orange}Patch:}$ Updated:
   + "samples" card-components shadow styling

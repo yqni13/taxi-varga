@@ -1,10 +1,10 @@
 const Utils = require('../../utils/common.utils');
 const { UnexpectedException } = require("../../utils/exceptions/common.exception");
-const { ServiceOption } = require('../../utils/enums/service-option.enum');
 const { UnexpectedApiResponseException } = require('../../utils/exceptions/api.exception');
 const CustomValidator = require('../../utils/customValidator.utils');
 const { InvalidPropertiesException } = require('../../utils/exceptions/validation.exception');
 const BaseDrivingModel = require('./base.driving.model');
+const { ServiceRoute } = require('../../utils/enums/service-route.enum');
 
 class DrivingDestinationModel extends BaseDrivingModel {
     #googleRoutes;
@@ -60,7 +60,7 @@ class DrivingDestinationModel extends BaseDrivingModel {
             const pickUp = Utils.getTimeAsStringFromTotalMinutes(Number(params['pickupTIME']) * 60);
 
             // GET ROUTE DATA
-            const response = await this.#googleRoutes.requestRouteMatrix(params, ServiceOption.DESTINATION);
+            const response = await this.#googleRoutes.requestRouteMatrix(params, ServiceRoute.DESTINATION);
             const routes = {
                 h2o: response.find(obj => {return obj.originIndex === 0 && obj.destinationIndex === 1}),
                 o2d: response.find(obj => {return obj.originIndex === 1 && obj.destinationIndex === 0}),

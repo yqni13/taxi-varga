@@ -1,6 +1,6 @@
 {
   "name": "taxi-varga",
-  "version": "3.3.2",
+  "version": "3.3.4",
   "scripts": {
     "ng": "ng",
     "start": "node ./set-env.dev.ts && ng serve --open",

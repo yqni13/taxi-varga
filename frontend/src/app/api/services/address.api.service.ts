@@ -1,10 +1,11 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { HttpResponse } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { AddressAutocompleteRequest, AddressDetailsRequest, AddressGelocationRequest } from "../interfaces/address-request.interface";
 import { catchError, Observable, throwError } from "rxjs";
-import { AddressFilterOptions } from "../../shared/enums/addressfilter-options.enum";
 import { environment } from "../../../environments/environment";
 import { AbstractApiServiceClass } from "./abstract.api.service";
+import { ServiceRoute } from "../routes/service.route.enum";
 
 @Injectable({
     providedIn: 'root'
@@ -28,7 +29,7 @@ export class AddressAPIService extends AbstractApiServiceClass {
     private dataAutocomplete: AddressAutocompleteRequest = {
         address: '',
         language: '',
-        filter: AddressFilterOptions.NOSPEC,
+        serviceRoute: ServiceRoute.QUICK,
         sessionToken: ''
     };
 
@@ -48,7 +49,7 @@ export class AddressAPIService extends AbstractApiServiceClass {
         this.dataAutocomplete = {
             address: this.utils.configAPIAddressString(data.address),
             language: data.language,
-            filter: data.filter,
+            serviceRoute: data.serviceRoute,
             sessionToken: data.sessionToken
         }
     }

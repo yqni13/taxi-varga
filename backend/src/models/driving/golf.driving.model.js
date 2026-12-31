@@ -1,9 +1,9 @@
 const Utils = require('../../utils/common.utils');
-const { ServiceOption } = require("../../utils/enums/service-option.enum");
 const { UnexpectedException } = require("../../utils/exceptions/common.exception");
 const CustomValidator = require('../../utils/customValidator.utils');
 const { UnexpectedApiResponseException } = require('../../utils/exceptions/api.exception');
 const BaseDrivingModel = require('./base.driving.model');
+const { ServiceRoute } = require('../../utils/enums/service-route.enum');
 
 class DrivingGolfModel extends BaseDrivingModel {
     #googleRoutes;
@@ -41,7 +41,7 @@ class DrivingGolfModel extends BaseDrivingModel {
     async calcGolfRoute(params) {
         try {
             // GET ROUTE DATA
-            const response = await this.#googleRoutes.requestRouteMatrix(params, ServiceOption.GOLF);
+            const response = await this.#googleRoutes.requestRouteMatrix(params, ServiceRoute.GOLF);
             const routes = {
                 h2o: response.find(obj => {return obj.originIndex === 0 && obj.destinationIndex === 1}),
                 o2g: response.find(obj => {return obj.originIndex === 1 && obj.destinationIndex === 0}),
@@ -59,7 +59,7 @@ class DrivingGolfModel extends BaseDrivingModel {
                 params['stayInMinutes'] = CustomValidator.validateTravelTimeRelevance(
                     params['stayInMinutes'],
                     routes.o2g.duration,
-                    ServiceOption.GOLF
+                    ServiceRoute.GOLF
                 );
             }
 
