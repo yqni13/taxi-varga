@@ -1,8 +1,15 @@
 ## 📜 $\textsf{\color{salmon}{List\ of\ updates}}$
 
+### $\textsf{\color{skyblue}2026/12/31}$
+
+$\textsf{[v3.3.3\ =>\ {\textbf{\color{brown}v3.3.4}]}}$ app
+- $\textsf{\color{orange}Patch:}$ Updated monitoring meta data.
+
+<br>
+
 ### $\textsf{\color{skyblue}2026/12/29}$
 
-$\textsf{[v3.3.2\ =>\ {\textbf{\color{brown}v3.3.3}]}}$ app
+$\textsf{[v3.3.2\ =>\ v3.3.3]}$ app
 - $\textsf{\color{orange}Patch:}$ Updated handling restricted place results (address input).
 
 <br>
